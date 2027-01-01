@@ -249,7 +249,9 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
   <meta name="robots" content="noindex, nofollow" />
   <title>${title}</title>
   <meta name="description" content="${description}" />
-  <link rel="icon" type="image/png" href="assets/simply-cats-logo.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
@@ -1302,6 +1304,7 @@ const aboutBody = `
 const notFoundBody = `
   <section class="section" style="text-align:center;padding:96px 0;">
     <div class="container" style="max-width:36rem;">
+      <div class="sc-404-art" aria-hidden="true"><img src="assets/brand/cat-full-navy.svg" alt="" width="71" height="210" /></div>
       <span class="kicker kicker--warm">Page Not Found</span>
       <h1>This Cat Wandered Off</h1>
       <p style="color:var(--muted);margin:14px 0 28px;">We couldn't find the page you were looking for. Head back home or browse Simply Cats' adoptable cats in Boise.</p>
@@ -1365,8 +1368,89 @@ const PAGES = [
   },
 ];
 
+const brandSprite = fs.readFileSync(path.join(OUT_DIR, "scripts/brand-sprite.html"), "utf8");
+const brandArt = (kind, cls) => {
+  const sizes = { cat: [44, 129], tail: [47, 18], icon: [38, 42] };
+  const [w, h] = sizes[kind];
+  return '<svg class="sc-art ' + cls + '" width="' + w + '" height="' + h + '" aria-hidden="true" focusable="false"><use href="#sc-' + kind + '"></use></svg>';
+};
+
+function decorate(html, file) {
+  // Work only on main content so the header and original logo remain unchanged.
+  html = html.replace(/(<main id="main-content">)([\s\S]*?)(<\/main>)/, (_, start, main, end) => {
+    main = main.replace(/(<div class="section-head"[^>]*>[\s\S]*?<h2[^>]*>[\s\S]*?<\/h2>)/g,
+      m => m + brandArt("tail", "sc-heading-tail"));
+
+    // Subpage headings also receive the same tail swash.
+    main = main.replace(/(<section class="page-hero">[\s\S]*?<h1[^>]*>[\s\S]*?<\/h1>)/g,
+      m => m + brandArt("tail", "sc-heading-tail sc-heading-tail--light"));
+
+    // Give remaining content headings on subpages the same divider.
+    if (file !== "index.html") {
+      main = main.replace(/<h2[^>]*>[\s\S]*?<\/h2>/g, (m, offset, whole) => {
+        const next = whole.slice(offset + m.length, offset + m.length + 100);
+        if (next.startsWith('<svg class="sc-art sc-heading-tail')) return m;
+        return m + brandArt("tail", "sc-heading-tail");
+      });
+    }
+
+    main = main.replace(/<article class="path-card">([\s\S]*?<div class="path-card-body">\s*)<h3>([\s\S]*?)<\/h3>/g,
+      (_, before, title) => '<article class="path-card">' + before +
+        '<div class="sc-card-heading"><span class="sc-card-icon" aria-hidden="true">' +
+        brandArt("icon", "") + '</span><h3>' + title + '</h3></div>');
+
+    // Mark the first card heading on subpages consistently as action-card icons.
+    if (file !== "index.html") {
+      main = main.replace(/(<article class="card">\s*(?:<span[^>]*>[\s\S]*?<\/span>\s*)?)<h3>([\s\S]*?)<\/h3>/g,
+        (_, before, title) => before + '<div class="sc-card-heading"><span class="sc-card-icon" aria-hidden="true">' +
+          brandArt("icon", "") + '</span><h3>' + title + '</h3></div>');
+      // Volunteer and other subpage cards without an article wrapper.
+      main = main.replace(/(<div class="grid-3">)([\s\S]*?)(<\/section>)/,
+        (all, open, content, close) => {
+          if (!all.includes('<div class="card">')) return all;
+          return open + content.replace(/(<div class="card">\s*(?:<span class="kicker[^"]*"[^>]*>[\s\S]*?<\/span>\s*)?)<h3>([\s\S]*?)<\/h3>/g,
+            (__, before, title) => before + '<div class="sc-card-heading"><span class="sc-card-icon" aria-hidden="true">' +
+              brandArt("icon", "") + '</span><h3>' + title + '</h3></div>') + close;
+        });
+    }
+
+    main = main.replace(/<div class="cat-photo-wrap">([\s\S]*?)<\/div>/g,
+      m => m.replace(/<\/div>$/, '<span class="sc-photo-mark" aria-hidden="true">' + brandArt("icon", "") + '</span></div>'));
+
+    let count = 0;
+    main = main.replace(/<section\b([^>]*)>/g, (tag, attrs) => {
+      const cls = (attrs.match(/class="([^"]*)"/) || [])[1] || "";
+      if (!/^section(?:\s|$)/.test(cls) || cls.includes("section--dark")) return tag;
+      if (file === "404.html") return tag;
+      const wanted = file === "index.html"
+        ? /id="(?:help|adopt-process)"/.test(attrs)
+        : count < 2;
+      count++;
+      if (!wanted) return tag;
+      const side = count % 2 === 0 ? " sc-watermark--left" : "";
+      return tag.replace(cls, cls + " sc-has-watermark") +
+        brandArt("cat", "sc-watermark" + side);
+    });
+    return start + main + end;
+  });
+
+  html = html.replace("<body>", "<body>\n  " + brandSprite);
+  html = html.replace('<footer class="site-footer">',
+    '<footer class="site-footer sc-has-watermark">' + brandArt("cat", "sc-watermark sc-watermark--footer"));
+
+  html = html.replace('<a href="adopt.html">Adopt</a>\n    <button type="button" class="sticky-donate"',
+    '<a href="adopt.html">' + brandArt("icon", "sc-sticky-icon") + 'Adopt</a>\n    <button type="button" class="sticky-donate"');
+  html = html.replace('<button type="button" class="sticky-donate" data-open-donate data-amount="25">Donate</button>',
+    '<button type="button" class="sticky-donate" data-open-donate data-amount="25">' +
+    brandArt("icon", "sc-sticky-icon") + 'Donate</button>');
+
+  html = html.replace('<button type="button" id="donate-modal-close"',
+    brandArt("cat", "sc-modal-cat") + '<button type="button" id="donate-modal-close"');
+  return html;
+}
+
 for (const p of PAGES) {
-  const html = layout(p);
+  const html = decorate(layout(p), p.file);
   fs.writeFileSync(path.join(OUT_DIR, p.file), html, "utf8");
   console.log("Generated", p.file, html.length, "bytes");
 }

@@ -1441,3 +1441,184 @@ main .section--dark a:not(.btn), main .page-hero a:not(.btn) { color: var(--bran
   .header-inner > .brand .brand-text { display: none; }
   .header-inner > .brand img { height: 74px; max-width: 110px; }
 }
+
+
+/* Brand artwork traced from the Simply Cats logo cat */
+.brand-sprite { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.sc-art { flex-shrink: 0; fill: currentColor; color: var(--brand-navy); pointer-events: none; }
+
+.section-head .kicker::before,
+.page-hero .kicker::before,
+.hero .kicker::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--sc-icon-mask) center / contain no-repeat;
+  mask: var(--sc-icon-mask) center / contain no-repeat;
+}
+:root {
+  --sc-icon-mask: url("../assets/brand/cat-icon-navy.svg");
+  --sc-tail-mask: url("../assets/brand/cat-tail-navy.svg");
+}
+
+.sc-heading-tail {
+  width: 88px;
+  height: 30px;
+  margin: 7px 0 0;
+  color: var(--brand-black);
+}
+.section--dark .sc-heading-tail,
+.page-hero .sc-heading-tail,
+.sc-heading-tail--light { color: #FFFFFF; }
+.section-head[style*="text-align:center"] .sc-heading-tail,
+.section-head[style*="text-align: center"] .sc-heading-tail { margin-inline: auto; }
+
+.bullet-list { list-style: none; padding-left: 0; }
+.bullet-list > li { position: relative; padding-left: 29px; }
+.bullet-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .28em;
+  width: 18px;
+  height: 19px;
+  background: var(--brand-navy);
+  -webkit-mask: var(--sc-icon-mask) center / contain no-repeat;
+  mask: var(--sc-icon-mask) center / contain no-repeat;
+}
+
+.sc-card-heading { display: flex; align-items: center; gap: 11px; }
+.grid-3 .sc-card-heading, .card > .sc-card-heading { margin-bottom: 6px; }
+.sc-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--brand-blue-tint);
+  transition: background-color .18s ease;
+}
+.sc-card-icon .sc-art { width: 27px; height: 30px; transition: transform .2s ease; }
+.path-card:hover .sc-card-icon,
+.path-card:focus-within .sc-card-icon,
+.card:hover .sc-card-icon,
+.card:focus-within .sc-card-icon { background: var(--brand-navy); }
+.path-card:hover .sc-card-icon .sc-art,
+.path-card:focus-within .sc-card-icon .sc-art,
+.card:hover .sc-card-icon .sc-art,
+.card:focus-within .sc-card-icon .sc-art {
+  color: #FFFFFF;
+  transform: rotate(-5deg);
+}
+
+.sc-photo-mark {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity .18s ease, transform .18s ease;
+  pointer-events: none;
+}
+.sc-photo-mark .sc-art { width: 23px; height: 24px; }
+.cat-card:hover .sc-photo-mark,
+.cat-card:focus-within .sc-photo-mark { opacity: 1; transform: translateY(0); }
+
+.sc-has-watermark { position: relative; isolation: isolate; overflow: hidden; }
+.sc-has-watermark > .container { position: relative; z-index: 1; }
+.sc-watermark {
+  position: absolute;
+  z-index: 0;
+  top: 18px;
+  right: max(-20px, calc((100% - 76rem) / 2 - 30px));
+  width: 170px;
+  height: 500px;
+  opacity: .055;
+  color: var(--brand-navy);
+}
+.sc-watermark--left {
+  right: auto;
+  left: max(-65px, calc((100% - 76rem) / 2 - 100px));
+  top: auto;
+  bottom: -20px;
+  width: 145px;
+  height: 425px;
+}
+.sc-watermark--footer {
+  top: auto;
+  bottom: 30px;
+  left: auto;
+  right: -25px;
+  width: 150px;
+  height: 440px;
+  color: #FFFFFF;
+  opacity: .07;
+}
+
+.sc-404-art {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 190px;
+  height: 230px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: var(--brand-blue-tint);
+}
+.sc-404-art img { width: 68px; height: 200px; object-fit: contain; }
+
+.sc-modal-cat { width: 25px; height: 73px; align-self: center; color: var(--brand-black); }
+.sc-sticky-icon { width: 18px; height: 20px; color: #FFFFFF; transition: transform .18s ease; }
+.sticky-donate .sc-sticky-icon { color: var(--brand-black); }
+.mobile-sticky-bar a:hover .sc-sticky-icon,
+.mobile-sticky-bar a:focus-visible .sc-sticky-icon,
+.mobile-sticky-bar button:hover .sc-sticky-icon,
+.mobile-sticky-bar button:focus-visible .sc-sticky-icon { transform: rotate(-8deg); }
+
+@media (max-width: 767px) {
+  .sc-watermark { width: 90px; height: 265px; right: -26px; top: 8px; opacity: .045; }
+  .sc-watermark--left { left: -35px; right: auto; width: 85px; height: 250px; top: auto; }
+  .sc-watermark--footer { width: 100px; height: 295px; right: -30px; bottom: 18px; opacity: .06; }
+  .sc-heading-tail { width: 72px; height: 25px; }
+}
+@media (max-width: 540px) {
+  .hero .kicker::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-card-icon, .sc-card-icon .sc-art, .sc-photo-mark, .sc-sticky-icon { transition: none; }
+  .path-card:hover .sc-card-icon .sc-art,
+  .path-card:focus-within .sc-card-icon .sc-art,
+  .card:hover .sc-card-icon .sc-art,
+  .card:focus-within .sc-card-icon .sc-art,
+  .sc-photo-mark,
+  .mobile-sticky-bar a:hover .sc-sticky-icon,
+  .mobile-sticky-bar a:focus-visible .sc-sticky-icon,
+  .mobile-sticky-bar button:hover .sc-sticky-icon,
+  .mobile-sticky-bar button:focus-visible .sc-sticky-icon { transform: none; }
+}
+
+/* Keep decorative watermarks completely inside the page. */
+.sc-watermark { right: 0; opacity: .075; }
+.sc-watermark--left {
+  left: auto;
+  right: 0;
+  top: auto;
+}
+.sc-watermark--footer { right: 0; left: auto; opacity: .085; }
+@media (max-width: 767px) {
+  .sc-watermark,
+  .sc-watermark--left,
+  .sc-watermark--footer { right: 0; left: auto; }
+}

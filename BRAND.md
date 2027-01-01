@@ -46,3 +46,13 @@ Headings, navigation, and buttons use Fira Sans; body text uses Noto Sans. Both 
 | #3C5C0D | #F0F7DF | 6.99:1 |
 | #A1CC45 | #00426F | 5.59:1 |
 | #A1CC45 | #001E35 | 9.08:1 |
+
+## Logo cat artwork
+
+The sitting black cat and its curled tail were traced directly from the original [Simply Cats logo](https://simplycats.org/images/site/simply-cats-logo.png). Vector variants are in `assets/brand/`:
+
+- `cat-full.svg`: complete sitting cat with tail, used for watermarks, the 404 page, and the donate modal.
+- `cat-tail.svg`: the tail rotated horizontally as a swash beneath headings.
+- `cat-icon.svg`: the cat's head and ears, used for small icons, list bullets, action cards, and the mobile action bar.
+
+Each variant also has navy and white files. `favicon.svg` shows the complete cat.
