@@ -1701,18 +1701,6 @@ main .sc-heading-tail--light { color: var(--brand-green); }
 .hero .hero-scrim {
   background: linear-gradient(98deg, rgba(0,30,53,.94) 0%, rgba(0,30,53,.86) 48%, rgba(0,30,53,.70) 100%);
 }
-@media (max-width: 899px) {
-  .hero { padding-bottom: 236px; }
-  .sg-hero-cat {
-    right: 50%;
-    top: auto;
-    bottom: 16px;
-    transform: translateX(50%);
-    height: 206px;
-  }
-  .hero .hero-trust { justify-content: center; text-align: center; }
-}
-
 /* Inner page heroes: giant cat silhouette */
 .sg-page-hero, .sg-404 { position: relative; overflow: hidden; isolation: isolate; }
 .sg-page-hero > .container, .sg-404 > .container { position: relative; z-index: 1; }
@@ -1783,18 +1771,6 @@ main .sc-heading-tail--light { color: var(--brand-green); }
   filter: drop-shadow(0 1px 2px rgba(0,30,53,.45));
   pointer-events: none;
   transform: scaleX(-1);
-}
-.path-card.sg-ears-card, .path-card:has(.sg-frame-ears) { overflow: visible; }
-.sg-frame-ears::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -17px;
-  height: 20px;
-  background: url("../assets/brand/frame-ears.svg") center bottom / 100% 100% no-repeat;
-  pointer-events: none;
-  z-index: 2;
 }
 .sg-about-photo { position: relative; display: block; margin-top: 18px; }
 .sg-about-photo img { display: block; width: 100%; height: auto; }
@@ -1905,22 +1881,7 @@ main { position: relative; }
 .sg-tail-flow > svg:first-child { inset: 0; height: 100%; }
 .sg-footer-cat { background: linear-gradient(to bottom, var(--brand-black) 0 60%, var(--brand-green) 60% 100%); }
 .btn::after { bottom: 3px; height: 9px; width: 46px; }
-@media (max-width: 899px) {
-  .hero { padding-bottom: 250px; }
-  .sg-hero-cat { height: 224px; bottom: 14px; }
-}
-
-
 /* refinements 2 */
-.sg-frame-ears::before {
-  top: 0;
-  height: 26px;
-  background: url("../assets/brand/frame-ears.svg") center top / auto 26px no-repeat;
-  background-size: 150px 33px;
-  background-position: center top;
-}
-.path-card:has(.sg-frame-ears), .sg-about-photo { overflow: visible; }
-.path-card-img.sg-frame-ears { overflow: hidden; border-radius: 0; }
 .sg-frame-curl::after {
   right: 10px;
   bottom: 8px;
@@ -1950,53 +1911,98 @@ main { position: relative; }
 .btn--outline-light::after { color: var(--brand-green); }
 
 
-@media (max-width: 719px) {
+.sg-hero-cat-fill picture { position: absolute; inset: 0; display: block; }
+
+/* Small screens: the cat window has its own row between the buttons and the hours */
+@media (max-width: 899px) {
   .hero { padding-bottom: 40px; }
-  .sg-hero-cat {
-    right: 6px;
-    left: auto;
-    top: 500px;
+  .hero .sg-hero-cat {
+    position: relative;
+    inset: auto;
+    top: auto;
+    right: auto;
     bottom: auto;
+    left: auto;
+    display: block;
     transform: none;
-    height: 262px;
+    height: 240px;
+    width: auto;
+    margin: 36px auto 36px;
   }
-  .hero .hero-trust { text-align: left; justify-content: flex-start; padding-right: 92px; }
+  .hero .sg-hero-cat-ring { inset: -6px; }
+  .hero .hero-actions { max-width: none; margin-bottom: 0; }
+  .hero .hero-trust { padding-right: 0; justify-content: flex-start; text-align: left; }
 }
 
-
-@media (max-width: 719px) {
-  .hero .hero-actions { max-width: 200px; }
-  .sg-hero-cat { top: 470px; height: 236px; right: 4px; }
+/* Cat-ear photo frames: ears grow out of the card's top border */
+.path-card:has(.sg-frame-ears) {
+  position: relative;
+  overflow: visible;
 }
-
-
-@media (max-width: 719px) {
-  .hero .hero-actions { max-width: none; }
-  .sg-hero-cat { top: 556px; height: 172px; right: 3px; }
-  .hero .hero-trust { padding-right: 70px; }
-}
-
-
-/* ears sit above the card top edge */
-.path-card-img.sg-frame-ears::before { display: none; }
-.path-card:has(.sg-frame-ears) { position: relative; overflow: visible; }
-.path-card:has(.sg-frame-ears)::before {
+.path-card:has(.sg-frame-ears):nth-child(odd) { --sg-ear: var(--brand-blue); }
+.path-card:has(.sg-frame-ears):nth-child(even) { --sg-ear: var(--brand-green); }
+.path-card:has(.sg-frame-ears)::before,
+.sg-about-photo.sg-frame-ears::before {
   content: "";
   position: absolute;
-  left: 0; right: 0;
-  top: -24px;
-  height: 26px;
-  background: url("../assets/brand/frame-ears.svg") center bottom / 170px 37px no-repeat;
+  left: -1px;
+  right: -1px;
+  top: -43px;
+  height: 41px;
+  background: var(--sg-ear, var(--brand-blue));
   pointer-events: none;
   z-index: 2;
 }
-.sg-about-photo { overflow: visible; }
+.path-card-img.sg-frame-ears {
+  overflow: hidden;
+  border-radius: calc(var(--radius) - 4px) calc(var(--radius) - 4px) 0 0;
+}
+.path-card:has(.sg-frame-ears) .path-card-body {
+  border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+}
+#help .section-head { margin-bottom: 76px; }
+.path-grid { row-gap: 68px; }
+@media (min-width: 1080px) {
+  .path-grid { row-gap: 22px; }
+}
+
+.sg-about-photo { overflow: visible; margin-top: 52px; }
 .sg-about-photo.sg-frame-ears::before {
-  top: -30px;
-  height: 32px;
-  background: url("../assets/brand/frame-ears.svg") left 12% bottom / 230px 50px no-repeat;
+  left: 0;
+  right: 0;
+  top: -42px;
+  height: 44px;
+}
+
+.sg-about-photo.sg-frame-ears > img {
+  border-top: 4px solid var(--brand-blue);
+  border-radius: var(--radius);
+}
+.sg-about-photo.sg-frame-ears::before {
+  top: -43px;
+  height: 45px;
 }
 
 
-.sg-hero-cat-fill picture { position: absolute; inset: 0; display: block; }
-
+/* Keep each ear's proportions consistent regardless of photo width */
+.path-card:has(.sg-frame-ears)::before,
+.sg-about-photo.sg-frame-ears::before {
+  -webkit-mask:
+    url("../assets/brand/frame-ear-left.svg") left 12px bottom / 76px 100% no-repeat,
+    url("../assets/brand/frame-ear-right.svg") right 12px bottom / 76px 100% no-repeat;
+  mask:
+    url("../assets/brand/frame-ear-left.svg") left 12px bottom / 76px 100% no-repeat,
+    url("../assets/brand/frame-ear-right.svg") right 12px bottom / 76px 100% no-repeat;
+}
+.sg-about-photo.sg-frame-ears::before {
+  -webkit-mask:
+    url("../assets/brand/frame-ear-left.svg") left 24px bottom / 90px 100% no-repeat,
+    url("../assets/brand/frame-ear-right.svg") right 24px bottom / 90px 100% no-repeat;
+  mask:
+    url("../assets/brand/frame-ear-left.svg") left 24px bottom / 90px 100% no-repeat,
+    url("../assets/brand/frame-ear-right.svg") right 24px bottom / 90px 100% no-repeat;
+}
+@media (min-width: 673px) and (max-width: 899px) {
+  .hero-inner { container-type: inline-size; }
+  .hero .sg-hero-cat { left: calc((100cqw - 40rem) / 2); }
+}

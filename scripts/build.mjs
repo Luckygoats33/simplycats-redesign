@@ -1391,10 +1391,14 @@ const sigDivider = () =>
 
 function signatureDecorate(html, file) {
   if (file === 'index.html') {
-    html = html.replace('<div class="hero-inner">',
+    html = html.replace('<div class="hero-trust">',
       '<div class="sg-hero-cat" aria-hidden="true"><span class="sg-hero-cat-ring"></span>' +
       '<span class="sg-hero-cat-fill"><picture><source media="(max-width: 767px)" srcset="assets/media/hero-poster-mobile.webp" /><img src="assets/media/hero-poster.webp" alt="" width="1280" height="720" decoding="async" /></picture>' +
-      '<video class="sg-hero-cat-video" muted loop playsinline preload="none" tabindex="-1"></video></span></div>\n    <div class="hero-inner">');
+      '<video class="sg-hero-cat-video" muted loop playsinline preload="none" tabindex="-1"></video></span></div>\n        <div class="hero-trust">');
+    const heroStart = html.indexOf('<section class="hero">');
+    const heroEnd = html.indexOf('</section>', heroStart) + '</section>'.length;
+    const moveScript = '<script>(function(){var cat=document.querySelector(".sg-hero-cat"),hero=document.querySelector(".hero"),inner=hero.querySelector(".hero-inner"),trust=hero.querySelector(".hero-trust"),mq=window.matchMedia("(min-width: 900px)");function place(){var desktop=mq.matches;if(desktop&&cat.parentNode===hero)return;if(!desktop&&cat.parentNode===trust.parentNode)return;var v=cat.querySelector("video"),playing=v&&!v.paused;if(desktop)hero.insertBefore(cat,inner);else trust.parentNode.insertBefore(cat,trust);if(playing){var p=v.play();if(p&&p.catch)p.catch(function(){});}}place();mq.addEventListener("change",place);})();<\/script>';
+    html = html.slice(0, heroEnd) + moveScript + html.slice(heroEnd);
   }
   html = html.replace('<section class="page-hero">\n    <div class="container">',
     '<section class="page-hero sg-page-hero"><span class="sg-page-hero-cat" aria-hidden="true"></span>\n    <div class="container">');

@@ -65,7 +65,7 @@ The logo cat and its curled tail are the site's signature system, applied on all
 - `pattern-cats.svg`: tile of tiny logo cats and tails for the stats band, newsletter band, and donate impact band.
 - `stat-curl.svg`: tail curl wrapping each stat number.
 - `button-curl.svg`: curl underline that draws in under buttons on hover and keyboard focus.
-- `frame-ears.svg`: cat ears that sit on top of photo frames.
+- `frame-ear-left.svg`, `frame-ear-right.svg`: cat ears that sit flush on the top border of photo cards and frames.
 - `divider-tail.svg`: section divider whose hairlines flow into the tail curl.
 - `footer-cat.svg`: the logo cat used for the footer-edge treatment (black cat, green tail hanging into the footer).
 - `og-image.png`: 1200x630 social share image with the real logo and the hero photo inside the cat-shaped window.
