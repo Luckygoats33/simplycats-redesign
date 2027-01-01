@@ -249,6 +249,15 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
   <meta name="robots" content="noindex, nofollow" />
   <title>${title}</title>
   <meta name="description" content="${description}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Simply Cats Adoption Center" />
+  <meta property="og:title" content="${title}" />
+  <meta property="og:description" content="${description}" />
+  <meta property="og:image" content="https://luckygoats33.github.io/simplycats-redesign/assets/brand/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Simply Cats logo cat with its curled tail" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
@@ -1375,6 +1384,63 @@ const brandArt = (kind, cls) => {
   return '<svg class="sc-art ' + cls + '" width="' + w + '" height="' + h + '" aria-hidden="true" focusable="false"><use href="#sc-' + kind + '"></use></svg>';
 };
 
+const SIG_SPOTS = ['adopt', 'foster', 'volunteer', 'give'];
+const sigDivider = () =>
+  '<div class="sg-divider" aria-hidden="true"><span class="sg-divider-line"></span>' +
+  brandArt('tail', 'sg-divider-curl') + '<span class="sg-divider-line"></span></div>';
+
+function signatureDecorate(html, file) {
+  if (file === 'index.html') {
+    html = html.replace('<div class="hero-inner">',
+      '<div class="sg-hero-cat" aria-hidden="true"><span class="sg-hero-cat-ring"></span>' +
+      '<span class="sg-hero-cat-fill"><picture><source media="(max-width: 767px)" srcset="assets/media/hero-poster-mobile.webp" /><img src="assets/media/hero-poster.webp" alt="" width="1280" height="720" decoding="async" /></picture>' +
+      '<video class="sg-hero-cat-video" muted loop playsinline preload="none" tabindex="-1"></video></span></div>\n    <div class="hero-inner">');
+  }
+  html = html.replace('<section class="page-hero">\n    <div class="container">',
+    '<section class="page-hero sg-page-hero"><span class="sg-page-hero-cat" aria-hidden="true"></span>\n    <div class="container">');
+  if (file === '404.html') {
+    html = html.replace('<section class="section" style="text-align:center;padding:96px 0;">',
+      '<section class="section sg-404" style="text-align:center;padding:96px 0;"><span class="sg-page-hero-cat sg-404-cat" aria-hidden="true"></span>');
+  }
+  html = html.replace(/<div class="stat-num">/g,
+    '<div class="stat-num"><img class="sg-stat-curl" src="assets/brand/stat-curl.svg" alt="" width="120" height="120" loading="lazy" decoding="async" aria-hidden="true" />');
+  if (file === 'index.html') {
+    let n = 0;
+    html = html.replace(/<span class="sc-card-icon" aria-hidden="true"><svg class="sc-art " width="28" height="32" aria-hidden="true" focusable="false"><use href="#sc-icon"><\/use><\/svg><\/span>/g,
+      (m) => {
+        if (n >= 4) return m;
+        const spot = SIG_SPOTS[n++];
+        return '<img class="sg-spot" src="assets/brand/spot-' + spot + '.svg" alt="" width="130" height="150" loading="lazy" decoding="async" aria-hidden="true" />';
+      });
+    let k = 0;
+    html = html.replace(/<div class="path-card-img">/g, () => {
+      const kind = (k++ % 2 === 0) ? 'sg-frame-ears' : 'sg-frame-curl';
+      return '<div class="path-card-img sg-frame ' + kind + '">';
+    });
+  }
+  let c = 0;
+  html = html.replace(/<div class="cat-photo-wrap">/g, () => (++c % 3 === 1)
+    ? '<div class="cat-photo-wrap sg-frame sg-frame-curl">'
+    : '<div class="cat-photo-wrap">');
+  if (file === 'about.html') {
+    html = html.replace('<img src="assets/media/banner-shelter.webp"',
+      '<span class="sg-about-photo sg-frame sg-frame-ears"><img src="assets/media/banner-shelter.webp"');
+    html = html.replace(/(<span class="sg-about-photo sg-frame sg-frame-ears"><img src="assets\/media\/banner-shelter\.webp"[^>]*>)/, '$1</span>');
+  }
+  html = html.replace('<section class="stats-band"', '<section class="stats-band sg-pattern"');
+  html = html.replace('<section id="newsletter" class="section section--alt">', '<section id="newsletter" class="section section--alt sg-pattern">');
+  html = html.replace('<section id="donate-impact" class="section section--dark">', '<section id="donate-impact" class="section section--dark sg-pattern sg-pattern--dark">');
+  html = html.replace(/(<section class="stats-band[\s\S]*?<\/section>)/, (m) => m + '\n  ' + sigDivider());
+  html = html.replace('<section id="visit" class="section">', sigDivider() + '\n  <section id="visit" class="section">');
+  if (file !== 'index.html' && file !== '404.html') {
+    html = html.replace(/(<\/section>\s*)(<section (?:id="[^"]*" )?(?:sc-has-watermark )?class="section section--alt[^"]*")/, (m, a, b) => a + sigDivider() + '\n  ' + b);
+  }
+  html = html.replace('<main id="main-content">',
+    '<main id="main-content">\n  <div class="sg-tail-flow" aria-hidden="true"><svg viewBox="0 0 40 1000" preserveAspectRatio="none" focusable="false"><path class="sg-tail-flow-path" pathLength="1" d="M22 0 C 36 90, 8 180, 22 270 C 36 360, 8 450, 22 540 C 36 630, 8 720, 22 810 C 32 880, 16 930, 22 1000" /></svg><svg class="sg-tail-flow-curl" aria-hidden="true" viewBox="0 0 150 32" focusable="false"><use href="#sc-tail"></use></svg></div>');
+  html = html.replace(/(<footer class="site-footer[^"]*">)/, '$1<span class="sg-footer-cat" aria-hidden="true"></span>');
+  return html;
+}
+
 function decorate(html, file) {
   // Work only on main content so the header and original logo remain unchanged.
   html = html.replace(/(<main id="main-content">)([\s\S]*?)(<\/main>)/, (_, start, main, end) => {
@@ -1446,6 +1512,7 @@ function decorate(html, file) {
 
   html = html.replace('<button type="button" id="donate-modal-close"',
     brandArt("cat", "sc-modal-cat") + '<button type="button" id="donate-modal-close"');
+  html = signatureDecorate(html, file);
   return html;
 }
 

@@ -56,3 +56,19 @@ The sitting black cat and its curled tail were traced directly from the original
 - `cat-icon.svg`: a compact, simplified version of the full sitting cat with pointed ears and a thickened curled tail, used for small icons, list bullets, action cards, the mobile action bar, and the favicon.
 
 Each variant also has navy and white files. `favicon.svg` shows the compact version of the complete cat.
+
+## Signature asset set
+
+The logo cat and its curled tail are the site's signature system, applied on all 8 pages. New files in `assets/brand/`:
+
+- `spot-adopt.svg`, `spot-foster.svg`, `spot-volunteer.svg`, `spot-give.svg`: the logo cat with one prop (heart, house, hand, gift), used on the home "Four ways to save lives" cards.
+- `pattern-cats.svg`: tile of tiny logo cats and tails for the stats band, newsletter band, and donate impact band.
+- `stat-curl.svg`: tail curl wrapping each stat number.
+- `button-curl.svg`: curl underline that draws in under buttons on hover and keyboard focus.
+- `frame-ears.svg`: cat ears that sit on top of photo frames.
+- `divider-tail.svg`: section divider whose hairlines flow into the tail curl.
+- `footer-cat.svg`: the logo cat used for the footer-edge treatment (black cat, green tail hanging into the footer).
+- `og-image.png`: 1200x630 social share image with the real logo and the hero photo inside the cat-shaped window.
+
+Also built from `cat-full.svg` as a CSS mask: the home hero cat photo window (hero photo and video show through the cat) and the giant lime cat on inner-page heroes. A continuous tail line runs down the right edge on screens 1320px and wider and draws as you scroll; with reduced motion it is fully drawn.
+

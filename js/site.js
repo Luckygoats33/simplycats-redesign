@@ -188,6 +188,46 @@
       }
     });
   });
+
+  // Signature: hero cat window plays the same footage as the hero once it starts
+  if (heroVideo) {
+    const catVideo = document.querySelector(".sg-hero-cat-video");
+    if (catVideo) {
+      heroVideo.addEventListener("playing", () => {
+        if (!heroVideo.currentSrc) return;
+        catVideo.src = heroVideo.currentSrc;
+        catVideo.muted = true;
+        const q = catVideo.play();
+        if (q && typeof q.catch === "function") q.catch(() => {});
+        catVideo.classList.add("is-playing");
+      }, { once: true });
+    }
+  }
+
+  // Signature: the tail line draws down the page as you scroll (reduced motion: fully drawn)
+  const tailPath = document.querySelector(".sg-tail-flow-path");
+  if (tailPath) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const wide = window.matchMedia("(min-width: 1320px)");
+    let ticking = false;
+    const draw = () => {
+      ticking = false;
+      if (reduce.matches || !wide.matches) {
+        tailPath.style.strokeDasharray = "";
+        tailPath.style.strokeDashoffset = "";
+        return;
+      }
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0.08, (window.scrollY / max) * 1.15 + 0.12));
+      tailPath.style.strokeDasharray = "1";
+      tailPath.style.strokeDashoffset = String(1 - progress);
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; window.requestAnimationFrame(draw); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    draw();
+  }
 })();
 
 window.addEventListener("hashchange", () => {
