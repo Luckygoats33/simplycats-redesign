@@ -67,21 +67,20 @@
   </nav>
 
   <main id="main-content">
-  <div class="sg-tail-flow" aria-hidden="true"><svg viewBox="0 0 40 1000" preserveAspectRatio="none" focusable="false"><path class="sg-tail-flow-path" pathLength="1" d="M22 0 C 36 90, 8 180, 22 270 C 36 360, 8 450, 22 540 C 36 630, 8 720, 22 810 C 32 880, 16 930, 22 1000" /></svg><svg class="sg-tail-flow-curl" aria-hidden="true" viewBox="0 0 150 32" focusable="false"><use href="#sc-tail"></use></svg></div>
     
   <section class="hero">
     <div class="hero-media">
       <picture>
         <source media="(max-width: 767px)" srcset="assets/media/hero-poster-mobile.webp" />
-        <img class="hero-poster" src="assets/media/hero-poster.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="sync" />
+        <img class="hero-poster" src="assets/media/hero-poster.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="sync" />
       </picture>
       <video id="hero-video" class="hero-video" muted loop playsinline preload="none" width="1280" height="720" data-src-desktop="assets/media/hero-desktop.mp4" data-src-mobile="assets/media/hero-mobile.mp4" aria-hidden="true"></video>
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="hero-content">
-        <span class="kicker kicker--dark">Boise, Idaho · Cageless &amp; No-Kill · Est. 501(c)(3)</span>
-        <h1>Cageless, No-Kill Feline Adoption Center in Boise</h1>
+        <span class="kicker kicker--dark">Boise, Idaho · Cageless &amp; No-Kill · <span class="kicker-est">Est. 501(c)(3)</span></span>
+        <h1>Cageless, No-Kill Feline Adoption Center in <span class="hero-key">Boise</span></h1>
         <p class="hero-lead">
           We save cats from suffering or euthanasia by practicing and promoting high standards of care and creating successful adoptions across 13 cageless rooms with indoor–outdoor catios.
         </p>
@@ -90,7 +89,6 @@
           <a class="btn btn--teal" href="adopt.html">How to Adopt</a>
           <button type="button" class="btn btn--outline-light" data-open-donate data-amount="25">Donate Now</button>
         </div>
-        <div class="sg-hero-cat" aria-hidden="true"><span class="sg-hero-cat-ring"></span><span class="sg-hero-cat-fill"><picture><source media="(max-width: 767px)" srcset="assets/media/hero-poster-mobile.webp" /><img src="assets/media/hero-poster.webp" alt="" width="1280" height="720" decoding="async" /></picture><video class="sg-hero-cat-video" muted loop playsinline preload="none" tabindex="-1"></video></span></div>
         <div class="hero-trust">
           <span>Adoptions by appointment: Tue–Sat, 12–5 PM</span>
           <span>Call <a href="tel:12083437177">(208) 343-7177</a></span>
@@ -98,29 +96,29 @@
         </div>
       </div>
     </div>
-  </section><script>(function(){var cat=document.querySelector(".sg-hero-cat"),hero=document.querySelector(".hero"),inner=hero.querySelector(".hero-inner"),trust=hero.querySelector(".hero-trust"),mq=window.matchMedia("(min-width: 900px)");function place(){var desktop=mq.matches;if(desktop&&cat.parentNode===hero)return;if(!desktop&&cat.parentNode===trust.parentNode)return;var v=cat.querySelector("video"),playing=v&&!v.paused;if(desktop)hero.insertBefore(cat,inner);else trust.parentNode.insertBefore(cat,trust);if(playing){var p=v.play();if(p&&p.catch)p.catch(function(){});}}place();mq.addEventListener("change",place);})();</script>
+  </section>
 
-  <section class="stats-band sg-pattern" aria-label="Simply Cats Impact Numbers">
+  <section class="stats-band" aria-label="Simply Cats Impact Numbers">
     <div class="container">
       <div class="stats-grid">
         <div class="stat-item">
-          <div class="stat-num"><img class="sg-stat-curl" src="assets/brand/stat-curl.svg" alt="" width="120" height="120" loading="lazy" decoding="async" aria-hidden="true" />917</div>
+          <div class="stat-num">917</div>
           <div class="stat-label">2026 Adoptions</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num"><img class="sg-stat-curl" src="assets/brand/stat-curl.svg" alt="" width="120" height="120" loading="lazy" decoding="async" aria-hidden="true" />923</div>
+          <div class="stat-num">923</div>
           <div class="stat-label">2025 Adoptions</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num"><img class="sg-stat-curl" src="assets/brand/stat-curl.svg" alt="" width="120" height="120" loading="lazy" decoding="async" aria-hidden="true" />937</div>
+          <div class="stat-num">937</div>
           <div class="stat-label">2025 Cats Taken In</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num"><img class="sg-stat-curl" src="assets/brand/stat-curl.svg" alt="" width="120" height="120" loading="lazy" decoding="async" aria-hidden="true" />13</div>
+          <div class="stat-num">13</div>
           <div class="stat-label">Cageless Catio Rooms</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num"><img class="sg-stat-curl" src="assets/brand/stat-curl.svg" alt="" width="120" height="120" loading="lazy" decoding="async" aria-hidden="true" />350+</div>
+          <div class="stat-num">350+</div>
           <div class="stat-label">Volunteers &amp; Fosters</div>
         </div>
       </div>
@@ -386,7 +384,7 @@
 
       <div class="path-grid">
         <article class="path-card">
-          <div class="path-card-img sg-frame sg-frame-ears">
+          <div class="path-card-img">
             <img src="assets/media/banner-adopt.webp" alt="Cat relaxing at Simply Cats Adoption Center" width="960" height="573" loading="lazy" decoding="async" />
           </div>
           <div class="path-card-body">
@@ -397,7 +395,7 @@
         </article>
 
         <article class="path-card">
-          <div class="path-card-img sg-frame sg-frame-curl">
+          <div class="path-card-img">
             <img src="assets/cats/ashley.webp" alt="Ashley, a 3-month-old dilute orange foster kitten at Simply Cats" width="470" height="626" loading="lazy" decoding="async" style="object-position:center 22%;" />
           </div>
           <div class="path-card-body">
@@ -408,7 +406,7 @@
         </article>
 
         <article class="path-card">
-          <div class="path-card-img sg-frame sg-frame-ears">
+          <div class="path-card-img">
             <img src="assets/media/banner-shelter.webp" alt="Cageless adoption room at Simply Cats in Boise" width="960" height="442" loading="lazy" decoding="async" />
           </div>
           <div class="path-card-body">
@@ -419,7 +417,7 @@
         </article>
 
         <article class="path-card">
-          <div class="path-card-img sg-frame sg-frame-curl">
+          <div class="path-card-img">
             <img src="assets/media/banner-match.webp" alt="Simply Cats feline portrait" width="944" height="755" loading="lazy" decoding="async" style="object-position:center 25%;" />
           </div>
           <div class="path-card-body">
@@ -497,7 +495,7 @@
     </div>
   </section>
 
-  <section id="donate-impact" class="section section--dark sg-pattern sg-pattern--dark">
+  <section id="donate-impact" class="section section--dark">
     <div class="container">
       <div class="section-head">
         <span class="kicker kicker--dark">Every Dollar Saves Lives</span>
@@ -564,7 +562,7 @@
     </div>
   </section>
 
-  <section id="newsletter" class="section section--alt sg-pattern">
+  <section id="newsletter" class="section section--alt">
     <div class="container">
       <div class="newsletter-box">
         <div>
@@ -684,7 +682,7 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 Simply Cats Adoption Center · Boise, Idaho</span>
-        <span>Hero video: <a href="https://www.pexels.com/video/adorable-orange-tabby-cat-sleeping-peacefully-31032885/" target="_blank" rel="noopener noreferrer">Hatice Kesnik via Pexels</a></span>
+        <span>Hero video: <a href="https://www.pexels.com/video/a-cat-with-a-white-face-and-blue-eyes-27543030/" target="_blank" rel="noopener noreferrer">Eudes cs via Pexels</a></span>
         <span>Concept redesign by Support Wellness Global — not the official site (<a href="https://simplycats.org/" target="_blank" rel="noopener noreferrer">visit simplycats.org</a>).</span>
       </div>
     </div>

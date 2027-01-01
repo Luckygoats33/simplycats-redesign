@@ -68,7 +68,7 @@ The logo cat and its curled tail are the site's signature system, applied on all
 - `frame-ear-left.svg`, `frame-ear-right.svg`: cat ears that sit flush on the top border of photo cards and frames.
 - `divider-tail.svg`: section divider whose hairlines flow into the tail curl.
 - `footer-cat.svg`: the logo cat used for the footer-edge treatment (black cat, green tail hanging into the footer).
-- `og-image.png`: 1200x630 social share image with the real logo and the hero photo inside the cat-shaped window.
+- `og-image.png`: 1200x630 social share image with the real logo over the full-bleed hero photo.
 
-Also built from `cat-full.svg` as a CSS mask: the home hero cat photo window (hero photo and video show through the cat) and the giant lime cat on inner-page heroes. A continuous tail line runs down the right edge on screens 1320px and wider and draws as you scroll; with reduced motion it is fully drawn.
+The home hero is full-bleed real-cat footage with a clean left gradient and a tail-curl underline under “Boise”. The cat-shaped photo window, tiny cat pattern bands, tail-curl stat badges, and card cat-ears are removed. The logo cat remains as the footer cat and as the giant lime silhouette on inner-page heroes.
 

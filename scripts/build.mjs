@@ -373,7 +373,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
 
       <div class="footer-bottom">
         <span>&copy; 2026 Simply Cats Adoption Center · Boise, Idaho</span>
-        <span>Hero video: <a href="https://www.pexels.com/video/adorable-orange-tabby-cat-sleeping-peacefully-31032885/" target="_blank" rel="noopener noreferrer">Hatice Kesnik via Pexels</a></span>
+        <span>Hero video: <a href="https://www.pexels.com/video/a-cat-with-a-white-face-and-blue-eyes-27543030/" target="_blank" rel="noopener noreferrer">Eudes cs via Pexels</a></span>
         <span>Concept redesign by Support Wellness Global — not the official site (<a href="${LINKS.official}" target="_blank" rel="noopener noreferrer">visit simplycats.org</a>).</span>
       </div>
     </div>
@@ -435,14 +435,14 @@ const indexBody = `
     <div class="hero-media">
       <picture>
         <source media="(max-width: 767px)" srcset="assets/media/hero-poster-mobile.webp" />
-        <img class="hero-poster" src="assets/media/hero-poster.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="sync" />
+        <img class="hero-poster" src="assets/media/hero-poster.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="sync" />
       </picture>
       <video id="hero-video" class="hero-video" muted loop playsinline preload="none" width="1280" height="720" data-src-desktop="assets/media/hero-desktop.mp4" data-src-mobile="assets/media/hero-mobile.mp4" aria-hidden="true"></video>
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="hero-content">
-        <span class="kicker kicker--dark">Boise, Idaho · Cageless &amp; No-Kill · Est. 501(c)(3)</span>
+        <span class="kicker kicker--dark">Boise, Idaho · Cageless &amp; No-Kill · <span class="kicker-est">Est. 501(c)(3)</span></span>
         <h1>Cageless, No-Kill Feline Adoption Center in Boise</h1>
         <p class="hero-lead">
           We save cats from suffering or euthanasia by practicing and promoting high standards of care and creating successful adoptions across 13 cageless rooms with indoor–outdoor catios.
@@ -1391,14 +1391,7 @@ const sigDivider = () =>
 
 function signatureDecorate(html, file) {
   if (file === 'index.html') {
-    html = html.replace('<div class="hero-trust">',
-      '<div class="sg-hero-cat" aria-hidden="true"><span class="sg-hero-cat-ring"></span>' +
-      '<span class="sg-hero-cat-fill"><picture><source media="(max-width: 767px)" srcset="assets/media/hero-poster-mobile.webp" /><img src="assets/media/hero-poster.webp" alt="" width="1280" height="720" decoding="async" /></picture>' +
-      '<video class="sg-hero-cat-video" muted loop playsinline preload="none" tabindex="-1"></video></span></div>\n        <div class="hero-trust">');
-    const heroStart = html.indexOf('<section class="hero">');
-    const heroEnd = html.indexOf('</section>', heroStart) + '</section>'.length;
-    const moveScript = '<script>(function(){var cat=document.querySelector(".sg-hero-cat"),hero=document.querySelector(".hero"),inner=hero.querySelector(".hero-inner"),trust=hero.querySelector(".hero-trust"),mq=window.matchMedia("(min-width: 900px)");function place(){var desktop=mq.matches;if(desktop&&cat.parentNode===hero)return;if(!desktop&&cat.parentNode===trust.parentNode)return;var v=cat.querySelector("video"),playing=v&&!v.paused;if(desktop)hero.insertBefore(cat,inner);else trust.parentNode.insertBefore(cat,trust);if(playing){var p=v.play();if(p&&p.catch)p.catch(function(){});}}place();mq.addEventListener("change",place);})();<\/script>';
-    html = html.slice(0, heroEnd) + moveScript + html.slice(heroEnd);
+    html = html.replace('Adoption Center in Boise</h1>', 'Adoption Center in <span class="hero-key">Boise</span></h1>');
   }
   html = html.replace('<section class="page-hero">\n    <div class="container">',
     '<section class="page-hero sg-page-hero"><span class="sg-page-hero-cat" aria-hidden="true"></span>\n    <div class="container">');
@@ -1406,8 +1399,6 @@ function signatureDecorate(html, file) {
     html = html.replace('<section class="section" style="text-align:center;padding:96px 0;">',
       '<section class="section sg-404" style="text-align:center;padding:96px 0;"><span class="sg-page-hero-cat sg-404-cat" aria-hidden="true"></span>');
   }
-  html = html.replace(/<div class="stat-num">/g,
-    '<div class="stat-num"><img class="sg-stat-curl" src="assets/brand/stat-curl.svg" alt="" width="120" height="120" loading="lazy" decoding="async" aria-hidden="true" />');
   if (file === 'index.html') {
     let n = 0;
     html = html.replace(/<span class="sc-card-icon" aria-hidden="true"><svg class="sc-art " width="28" height="32" aria-hidden="true" focusable="false"><use href="#sc-icon"><\/use><\/svg><\/span>/g,
@@ -1418,29 +1409,19 @@ function signatureDecorate(html, file) {
       });
     let k = 0;
     html = html.replace(/<div class="path-card-img">/g, () => {
-      const kind = (k++ % 2 === 0) ? 'sg-frame-ears' : 'sg-frame-curl';
-      return '<div class="path-card-img sg-frame ' + kind + '">';
+      k++;
+      return '<div class="path-card-img">';
     });
   }
   let c = 0;
   html = html.replace(/<div class="cat-photo-wrap">/g, () => (++c % 3 === 1)
     ? '<div class="cat-photo-wrap sg-frame sg-frame-curl">'
     : '<div class="cat-photo-wrap">');
-  if (file === 'about.html') {
-    html = html.replace('<img src="assets/media/banner-shelter.webp"',
-      '<span class="sg-about-photo sg-frame sg-frame-ears"><img src="assets/media/banner-shelter.webp"');
-    html = html.replace(/(<span class="sg-about-photo sg-frame sg-frame-ears"><img src="assets\/media\/banner-shelter\.webp"[^>]*>)/, '$1</span>');
-  }
-  html = html.replace('<section class="stats-band"', '<section class="stats-band sg-pattern"');
-  html = html.replace('<section id="newsletter" class="section section--alt">', '<section id="newsletter" class="section section--alt sg-pattern">');
-  html = html.replace('<section id="donate-impact" class="section section--dark">', '<section id="donate-impact" class="section section--dark sg-pattern sg-pattern--dark">');
   html = html.replace(/(<section class="stats-band[\s\S]*?<\/section>)/, (m) => m + '\n  ' + sigDivider());
   html = html.replace('<section id="visit" class="section">', sigDivider() + '\n  <section id="visit" class="section">');
   if (file !== 'index.html' && file !== '404.html') {
     html = html.replace(/(<\/section>\s*)(<section (?:id="[^"]*" )?(?:sc-has-watermark )?class="section section--alt[^"]*")/, (m, a, b) => a + sigDivider() + '\n  ' + b);
   }
-  html = html.replace('<main id="main-content">',
-    '<main id="main-content">\n  <div class="sg-tail-flow" aria-hidden="true"><svg viewBox="0 0 40 1000" preserveAspectRatio="none" focusable="false"><path class="sg-tail-flow-path" pathLength="1" d="M22 0 C 36 90, 8 180, 22 270 C 36 360, 8 450, 22 540 C 36 630, 8 720, 22 810 C 32 880, 16 930, 22 1000" /></svg><svg class="sg-tail-flow-curl" aria-hidden="true" viewBox="0 0 150 32" focusable="false"><use href="#sc-tail"></use></svg></div>');
   html = html.replace(/(<footer class="site-footer[^"]*">)/, '$1<span class="sg-footer-cat" aria-hidden="true"></span>');
   return html;
 }
