@@ -36,9 +36,9 @@
     }
 
     if (document.readyState === "complete") {
-      window.setTimeout(startVideo, 60);
+      window.setTimeout(startVideo, 800);
     } else {
-      window.addEventListener("load", () => window.setTimeout(startVideo, 60), { once: true });
+      window.addEventListener("load", () => window.setTimeout(startVideo, 800), { once: true });
     }
   }
 

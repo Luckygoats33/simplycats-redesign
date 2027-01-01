@@ -7,8 +7,13 @@ Live preview (GitHub Pages, `noindex`): https://luckygoats33.github.io/simplycat
 ## Verified Data Sources
 All text, statistics, adoption fees, hours, contact details, forms, and adoptable cat profiles were sourced directly from https://simplycats.org/:
 - NAP: 2833 S. Victory View Way, Boise, ID 83709 · (208) 343-7177 · Tue–Sat, 12:00 PM – 5:00 PM (by appointment)
-- EIN: 82-0445263 (501(c)(3) nonprofit, 100% community funded, no government funding)
+- EIN: 82-0445263 (501(c)(3) nonprofit, no government funding; relies entirely on donations, grants, and community support)
 - Official DonorPerfect one-time & monthly giving links, PayPal, Meet Your Match™ survey, BetterImpact volunteer applications, and Amazon/Chewy/Walmart wish lists.
+
+## Homepage Statistics
+- 917 adoptions in 2026, 923 adoptions in 2025, and 937 total cats taken in in 2025: https://simplycats.org/
+- 13 cageless adoption rooms with indoor–outdoor catio access; more than 100 cats and kittens at a time; funding from donations, grants, and community support: https://simplycats.org/about/about-us
+- Donation impact amounts: https://simplycats.org/how-to-help/monetary-donation
 
 ## Media Sources & Licenses
 - **Home Hero Video** (`assets/media/hero-desktop.mp4`, `hero-mobile.mp4`, `hero-poster.webp`, `hero-poster-mobile.webp`): Real-cat stock video by Engin Akyurt via Pexels (https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/), Pexels Free Commercial License.

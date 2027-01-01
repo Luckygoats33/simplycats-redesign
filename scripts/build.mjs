@@ -264,7 +264,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" /></noscript>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="css/styles.css?v=20270101b" />
+  <link rel="stylesheet" href="css/styles.css?v=20270101c" />
   ${extraHead}
   <script type="application/ld+json">${JSON.stringify(ORG_LD)}</script>
 </head>
@@ -327,7 +327,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
           </p>
           <p style="font-size:0.88rem;color:#D3E3EF;margin-top:12px;">
             501(c)(3) Nonprofit · EIN: 82-0445263<br />
-            No government funding. 100% community supported.
+            No government funding. Supported by donations, grants, and community support.
           </p>
           <div class="footer-social" aria-label="Social Media">
             <a href="${LINKS.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -391,7 +391,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
-          <span class="kicker kicker--warm" style="margin-bottom:8px;">100% Community Funded</span>
+          <span class="kicker kicker--warm" style="margin-bottom:8px;">Supported by Donations, Grants &amp; Community</span>
           <h2 id="donate-modal-title" style="font-size:1.55rem;">Support Simply Cats</h2>
         </div>
         <button type="button" id="donate-modal-close" class="modal-close" aria-label="Close donation modal">&times;</button>
@@ -422,7 +422,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
     </div>
   </div>
 
-  <script src="js/site.js?v=20270101b" defer></script>${file === "index.html" ? '\n  <script src="js/home.js?v=20270101b" defer></script>' : ""}
+  <script src="js/site.js?v=20270101c" defer></script>${file === "index.html" ? '\n  <script src="js/home.js?v=20270101c" defer></script>' : ""}
 </body>
 </html>`;
 }
@@ -733,7 +733,7 @@ const donateBody = `
           <button type="button" class="amt-btn" data-amt="100" aria-pressed="false">$100</button>
           <button type="button" class="amt-btn" data-amt="other" aria-pressed="false">Other</button>
         </div>
-        <p data-amt-note aria-live="polite" style="font-size:0.94rem;color:#364756;margin:0 0 16px;">$25 helps provide essential vaccinations and a microchip for an incoming cat.</p>
+        <p data-amt-note aria-live="polite" style="font-size:0.94rem;color:#364756;margin:0 0 16px;">$25 provides vaccinations and a microchip.</p>
         <a class="btn btn--primary" style="width:100%;justify-content:center;" data-amt-cta href="${LINKS.donateOneTime}" target="_blank" rel="noopener noreferrer">Give $25 on DonorPerfect</a>
       </div>
       <h2>How Your Donation Helps</h2>
@@ -1024,7 +1024,7 @@ const PAGES = [
     title: "Simply Cats | Cageless, No-Kill Cat Adoption in Boise",
     description: "Simply Cats Adoption Center is Boise's cageless, no-kill feline adoption center. Meet adoptable cats, learn how to adopt, foster, volunteer, or donate.",
     bodyHtml: indexBody,
-    extraHead: '<link rel="preload" as="image" fetchpriority="high" href="assets/media/door-cat.webp" media="(min-width: 861px)" />\n  <link rel="preload" as="image" fetchpriority="high" href="assets/media/door-cat-mobile.webp" media="(max-width: 860px)" />\n  <link rel="stylesheet" href="css/home.css?v=20270101b" />',
+    extraHead: '<link rel="preload" as="image" fetchpriority="high" href="assets/media/hero-poster.webp" media="(min-width: 768px)" />\n  <link rel="preload" as="image" fetchpriority="high" href="assets/media/hero-poster-mobile.webp" media="(max-width: 767px)" />\n  <link rel="stylesheet" href="css/home.css?v=20270101c" />',
   },
   {
     file: "adopt.html",

@@ -2256,3 +2256,48 @@ html, body { overflow-x: clip; }
   white-space: nowrap !important;
   border: 0 !important;
 }
+
+/* Consistent side gutters on phones and small tablets across every page */
+@media (max-width: 768px) {
+  :root { --container: calc(100% - 44px); }
+  .container,
+  .hero-video-band .hero-content,
+  .page-hero .container,
+  .site-footer .container,
+  .header-inner {
+    width: calc(100% - 44px);
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  main section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  main :is(h1, h2, h3, p, li, dd, dt), .site-footer :is(h2, p, li) {
+    overflow-wrap: break-word;
+  }
+  main .container > *, main [class*="grid"] > * { min-width: 0; }
+  .section-head-row > *, .text-action { min-width: 0; }
+  .section-head-row .text-action { white-space: normal; }
+  .photo-card-body .text-action { white-space: normal; align-self: flex-start; }
+  .hero-actions { flex-wrap: wrap; }
+  .page-hero--photo .page-hero-phone {
+    max-width: 100%;
+    border-radius: 12px;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+  :root { --container: calc(100% - 48px); }
+  .container,
+  .hero-video-band .hero-content,
+  .page-hero .container,
+  .site-footer .container,
+  .header-inner { width: calc(100% - 48px); }
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: 64px; }
+}
