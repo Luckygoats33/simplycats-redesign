@@ -131,7 +131,7 @@
     };
 
     // Load after brief idle or first scroll/pointer interaction
-    const timer = window.setTimeout(loadVideo, 1800);
+    const timer = window.setTimeout(loadVideo, 4000);
     ["scroll", "pointerdown", "keydown"].forEach((ev) => {
       window.addEventListener(ev, () => {
         window.clearTimeout(timer);

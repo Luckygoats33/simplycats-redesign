@@ -426,7 +426,7 @@ const indexBody = `
     <div class="hero-media">
       <picture>
         <source media="(max-width: 767px)" srcset="assets/media/hero-poster-mobile.webp" />
-        <img class="hero-poster" src="assets/media/hero-poster.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async" />
+        <img class="hero-poster" src="assets/media/hero-poster.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="sync" />
       </picture>
       <video id="hero-video" class="hero-video" muted loop playsinline preload="none" width="1280" height="720" data-src-desktop="assets/media/hero-desktop.mp4" data-src-mobile="assets/media/hero-mobile.mp4" aria-hidden="true"></video>
     </div>
@@ -1322,7 +1322,7 @@ const PAGES = [
     title: "Simply Cats | Cageless, No-Kill Feline Adoption Center in Boise, Idaho",
     description: "Simply Cats Adoption Center is Boise's cageless, no-kill feline adoption center. Meet adoptable cats, learn how to adopt, foster, volunteer, or donate.",
     bodyHtml: indexBody,
-    extraHead: '<link rel="preload" as="image" href="assets/media/hero-poster-mobile.webp" media="(max-width: 767px)" /><link rel="preload" as="image" href="assets/media/hero-poster.webp" media="(min-width: 768px)" />',
+    extraHead: '<link rel="preload" as="image" fetchpriority="high" href="assets/media/hero-poster-mobile.webp" media="(max-width: 767px)" /><link rel="preload" as="image" fetchpriority="high" href="assets/media/hero-poster.webp" media="(min-width: 768px)" />',
   },
   {
     file: "adopt.html",
@@ -1370,7 +1370,7 @@ const PAGES = [
 
 const brandSprite = fs.readFileSync(path.join(OUT_DIR, "scripts/brand-sprite.html"), "utf8");
 const brandArt = (kind, cls) => {
-  const sizes = { cat: [44, 129], tail: [47, 18], icon: [38, 42] };
+  const sizes = { cat: [44, 129], tail: [150, 32], icon: [28, 32] };
   const [w, h] = sizes[kind];
   return '<svg class="sc-art ' + cls + '" width="' + w + '" height="' + h + '" aria-hidden="true" focusable="false"><use href="#sc-' + kind + '"></use></svg>';
 };

@@ -1622,3 +1622,45 @@ main .section--dark a:not(.btn), main .page-hero a:not(.btn) { color: var(--bran
   .sc-watermark--left,
   .sc-watermark--footer { right: 0; left: auto; }
 }
+
+/* Readable compact cat and logo-derived heading curls */
+.section-head .kicker::before,
+.page-hero .kicker::before,
+.hero .kicker::before {
+  flex-basis: 20px;
+  width: 20px;
+  height: 22px;
+}
+.bullet-list > li { padding-left: 30px; }
+.bullet-list > li::before {
+  top: .15em;
+  width: 20px;
+  height: 22px;
+}
+.sc-card-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 46px;
+}
+.sc-card-icon .sc-art { width: 30px; height: 36px; }
+.sc-photo-mark .sc-art { width: 24px; height: 27px; }
+.sc-sticky-icon { width: 20px; height: 24px; }
+
+.sc-heading-tail {
+  display: block;
+  width: 144px;
+  height: 31px;
+  margin: 8px 0 2px;
+  color: var(--brand-blue);
+}
+main .sc-heading-tail { color: var(--brand-blue); }
+main .section--dark .sc-heading-tail,
+main .page-hero .sc-heading-tail,
+main .sc-heading-tail--light { color: var(--brand-green); }
+
+@media (max-width: 767px) {
+  .sc-heading-tail { width: 120px; height: 26px; }
+}
+@media (max-width: 385px) {
+  .sc-sticky-icon { width: 18px; height: 22px; }
+}
