@@ -1,17 +1,28 @@
-# Simply Cats Adoption Center — Concept Redesign
+# Simply Cats Adoption Center — A+ Concept Redesign
 
-Spec redesign preview created by Support Wellness Global / CapraFlo for **Simply Cats Adoption Center** (Boise, Idaho) — not the official site. Official site: https://simplycats.org/
+Concept redesign preview created by Support Wellness Global / CapraFlo for **Simply Cats Adoption Center** (Boise, Idaho) — not the official site. Official site: https://simplycats.org/
 
-## Verified Sources
-All text, statistics, adoption fees, hours, contact details, forms, and cat profiles were sourced directly from https://simplycats.org/ (scraped Dec 31, 2026):
-- Homepage, About Us, Contact Us, Location & Business Hours, Annual Reports
-- Adoptable Cats Catabase (12 featured real cats with photos and profiles)
-- How to Adopt & Meet Your Match™ Survey
-- Become a Foster & Foster FAQs
-- Volunteer & BetterImpact Registration Forms (Core, Flex, Virtual)
-- Monetary Donation (DonorPerfect & PayPal), Sponsorships, Wish Lists (Amazon, Chewy, Walmart), Donate Supplies, Legacy Giving
-- Community Resources (Low-Cost Spay/Neuter Vouchers, Rehome/Surrender, TNR, Crisis Care, Lost & Found)
-- Home door video: real-cat stock footage by Engin Akyurt via Pexels (https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/), Pexels license.
-- Pages are generated. Edit `scripts/build.mjs` (inner pages, cats) or `scripts/home.mjs` (home), then run `node scripts/build.mjs`.
+Live preview (GitHub Pages, `noindex`): https://luckygoats33.github.io/simplycats-redesign/
 
-Brand colors and fonts are documented in [BRAND.md](BRAND.md).
+## Verified Data Sources
+All text, statistics, adoption fees, hours, contact details, forms, and adoptable cat profiles were sourced directly from https://simplycats.org/:
+- NAP: 2833 S. Victory View Way, Boise, ID 83709 · (208) 343-7177 · Tue–Sat, 12:00 PM – 5:00 PM (by appointment)
+- EIN: 82-0445263 (501(c)(3) nonprofit, 100% community funded, no government funding)
+- Official DonorPerfect one-time & monthly giving links, PayPal, Meet Your Match™ survey, BetterImpact volunteer applications, and Amazon/Chewy/Walmart wish lists.
+
+## Media Sources & Licenses
+- **Home Hero Video** (`assets/media/hero-desktop.mp4`, `hero-mobile.mp4`, `hero-poster.webp`, `hero-poster-mobile.webp`): Real-cat stock video by Engin Akyurt via Pexels (https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/), Pexels Free Commercial License.
+- **Simply Cats Facility & Resident Photos** (`assets/media/banner-shelter.webp`, `banner-match.webp`, and 12 adoptable cat portraits in `assets/cats/*.webp`): Simply Cats Adoption Center (https://simplycats.org/), used for client concept preview.
+- **Catio / Enrichment & Inner-Page Hero Photos** (Pexels Free Commercial License):
+  - `assets/media/tour-sunroom.webp` — Pexels Photo 30482641 (Tabby Cat Relaxing in Sunlit Living Room)
+  - `assets/media/tour-lounge.webp` — Pexels Photo 36937387 (Domestic Cat on Sofa in Warm Indoor Setting)
+  - `assets/media/tour-tree.webp` — Pexels Photo 10292640 (Cats on Cat Tree in Apartment)
+  - `assets/media/hero-foster.webp` — Pexels Photo 29928672 (Adorable Kittens in a Basket with Toys)
+  - `assets/media/hero-calico.webp` — Pexels Photo 38361984 (Close-Up Portrait of a Calico Cat Relaxing Indoors)
+  - `assets/media/hero-volunteer.webp` — Pexels Photo 39997963 (Man Holding Ginger Cat on Lap in Cozy Indoors)
+
+## Build
+Edit `scripts/build.mjs` (inner pages, layout, cats) or `scripts/home.mjs` (home), then run:
+```bash
+node scripts/build.mjs
+```

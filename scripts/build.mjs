@@ -264,7 +264,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" /></noscript>
   <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="css/styles.css?v=20270101" />
+  <link rel="stylesheet" href="css/styles.css?v=20270101b" />
   ${extraHead}
   <script type="application/ld+json">${JSON.stringify(ORG_LD)}</script>
 </head>
@@ -381,8 +381,8 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
 
   <!-- Sticky Mobile Action Bar -->
   <div class="mobile-sticky-bar" role="region" aria-label="Quick actions">
-    <a href="tel:12083437177" aria-label="Call Simply Cats">${PHONE_SVG} Call</a>
     <a href="adopt.html">Adopt</a>
+    <a href="tel:12083437177" aria-label="Call Simply Cats">${PHONE_SVG} Call</a>
     <button type="button" class="sticky-donate" data-open-donate data-amount="25">Donate</button>
   </div>
 
@@ -422,7 +422,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
     </div>
   </div>
 
-  <script src="js/site.js?v=20270101" defer></script>${file === "index.html" ? '\n  <script src="js/home.js?v=20270101" defer></script>' : ""}
+  <script src="js/site.js?v=20270101b" defer></script>${file === "index.html" ? '\n  <script src="js/home.js?v=20270101b" defer></script>' : ""}
 </body>
 </html>`;
 }
@@ -436,15 +436,17 @@ const indexBody = homeBody({ CATS, LINKS });
 // 2. ADOPT PAGE (adopt.html)
 // ============================================================
 const adoptBody = `
-  <section class="page-hero">
+  <section class="page-hero page-hero--photo">
+    <img class="page-hero-bg" src="assets/media/banner-shelter.webp" alt="Simply Cats Boise cageless adoption rooms hallway" width="1400" height="800" fetchpriority="high" decoding="async" />
     <div class="container">
       <span class="kicker kicker--dark">By Appointment · Tue–Sat, 12–5 PM</span>
       <h1>Adopt a Cat from Simply Cats</h1>
       <p>By adopting from Simply Cats, you give a homeless cat a safe, loving indoor home and open space for us to rescue another cat in Boise.</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="${LINKS.mymSurvey}" target="_blank" rel="noopener noreferrer">Start Meet Your Match™ Survey</a>
-        <a class="btn btn--outline-light" href="${LINKS.catabase}" target="_blank" rel="noopener noreferrer">View Full Catabase</a>
+        <a class="btn btn--outline-light" href="${LINKS.catabase}" target="_blank" rel="noopener noreferrer">View Full Adoptable Cats Database</a>
       </div>
+      <a class="page-hero-phone" href="tel:12083437177">${PHONE_SVG} (208) 343-7177 &middot; 2833 S. Victory View Way, Boise</a>
     </div>
   </section>
 
@@ -536,7 +538,8 @@ const adoptBody = `
 // 3. FOSTER PAGE (foster.html)
 // ============================================================
 const fosterBody = `
-  <section class="page-hero">
+  <section class="page-hero page-hero--photo">
+    <img class="page-hero-bg" src="assets/media/hero-foster.webp" alt="Two bright-eyed kittens resting in a cozy basket" width="1400" height="800" fetchpriority="high" decoding="async" />
     <div class="container">
       <span class="kicker kicker--dark">150 Active Foster Families</span>
       <h1>Become a Foster Parent</h1>
@@ -545,6 +548,7 @@ const fosterBody = `
         <a class="btn btn--primary" href="${LINKS.fosterForm}" target="_blank" rel="noopener noreferrer">Complete Foster Registration</a>
         <a class="btn btn--outline-light" href="#foster-faqs">Read Foster FAQs</a>
       </div>
+      <a class="page-hero-phone" href="tel:12083437177">${PHONE_SVG} (208) 343-7177 &middot; 2833 S. Victory View Way, Boise</a>
     </div>
   </section>
 
@@ -615,7 +619,8 @@ const fosterBody = `
 // 4. VOLUNTEER PAGE (volunteer.html)
 // ============================================================
 const volunteerBody = `
-  <section class="page-hero">
+  <section class="page-hero page-hero--photo">
+    <img class="page-hero-bg" src="assets/media/hero-volunteer.webp" alt="Volunteer holding a healthy ginger cat indoors" width="1400" height="800" fetchpriority="high" decoding="async" />
     <div class="container">
       <span class="kicker kicker--dark">200+ Active In-Shelter Volunteers</span>
       <h1>Volunteer at Simply Cats</h1>
@@ -625,6 +630,7 @@ const volunteerBody = `
         <a class="btn btn--outline-light" href="${LINKS.volFlex}" target="_blank" rel="noopener noreferrer">Flex Volunteer Registration</a>
         <a class="btn btn--outline-light" href="${LINKS.volVirtual}" target="_blank" rel="noopener noreferrer">Virtual Volunteer Registration</a>
       </div>
+      <a class="page-hero-phone" href="tel:12083437177">${PHONE_SVG} (208) 343-7177 &middot; 2833 S. Victory View Way, Boise</a>
     </div>
   </section>
 
@@ -699,7 +705,8 @@ const volunteerBody = `
 // 5. DONATE PAGE (donate.html)
 // ============================================================
 const donateBody = `
-  <section class="page-hero">
+  <section class="page-hero page-hero--photo">
+    <img class="page-hero-bg" src="assets/media/hero-calico.webp" alt="Healthy calico cat relaxing indoors" width="1400" height="800" fetchpriority="high" decoding="async" />
     <div class="container">
       <span class="kicker kicker--dark">501(c)(3) Nonprofit · EIN 82-0445263</span>
       <h1>Support Simply Cats</h1>
@@ -709,6 +716,7 @@ const donateBody = `
         <a class="btn btn--teal" href="${LINKS.donateMonthly}" target="_blank" rel="noopener noreferrer">Become a Monthly Rescue Partner</a>
         <a class="btn btn--outline-light" href="${LINKS.donatePaypal}" target="_blank" rel="noopener noreferrer">Donate with PayPal</a>
       </div>
+      <a class="page-hero-phone" href="tel:12083437177">${PHONE_SVG} (208) 343-7177 &middot; 2833 S. Victory View Way, Boise</a>
     </div>
   </section>
 
@@ -716,7 +724,19 @@ const donateBody = `
     <div class="container">
       <div class="section-head">
         <span class="kicker">Direct Impact</span>
-        <h2>How Your Donation Helps</h2>
+        <div class="donate-inline-card" data-donate-widget>
+        <p style="font-weight:700;color:#001E35;margin:0 0 6px;">Quick Gift to Simply Cats</p>
+        <p style="color:var(--muted);font-size:0.94rem;margin:0 0 12px;">Pick an amount to continue securely on Simply Cats’ official DonorPerfect page.</p>
+        <div class="quick-amounts" role="group" aria-label="Choose donation amount">
+          <button type="button" class="amt-btn" data-amt="25" aria-pressed="true">$25</button>
+          <button type="button" class="amt-btn" data-amt="50" aria-pressed="false">$50</button>
+          <button type="button" class="amt-btn" data-amt="100" aria-pressed="false">$100</button>
+          <button type="button" class="amt-btn" data-amt="other" aria-pressed="false">Other</button>
+        </div>
+        <p data-amt-note aria-live="polite" style="font-size:0.94rem;color:#364756;margin:0 0 16px;">$25 helps provide essential vaccinations and a microchip for an incoming cat.</p>
+        <a class="btn btn--primary" style="width:100%;justify-content:center;" data-amt-cta href="${LINKS.donateOneTime}" target="_blank" rel="noopener noreferrer">Give $25 on DonorPerfect</a>
+      </div>
+      <h2>How Your Donation Helps</h2>
       </div>
       <div class="grid-3">
         <div class="card"><h3>$10 – $25</h3><p style="color:var(--muted);margin-top:8px;"><strong>$10</strong> helps feed a cat for a month.<br /><strong>$25</strong> provides vaccinations and a microchip.</p></div>
@@ -809,11 +829,13 @@ const donateBody = `
 // 6. RESOURCES PAGE (resources.html)
 // ============================================================
 const resourcesBody = `
-  <section class="page-hero">
+  <section class="page-hero page-hero--photo">
+    <img class="page-hero-bg" src="assets/media/tour-sunroom.webp" alt="Tabby cat lounging in a warm indoor sunbeam" width="1400" height="800" fetchpriority="high" decoding="async" />
     <div class="container">
       <span class="kicker kicker--dark">Boise Community Cat Support</span>
       <h1>Resources for Cat Owners &amp; Community Cats</h1>
       <p>Low-cost spay/neuter vouchers, humane Trap-Neuter-Return (TNR) guidance, rehoming support, and lost-and-found help for Boise-area residents.</p>
+      <a class="page-hero-phone" href="tel:12083437177">${PHONE_SVG} (208) 343-7177 &middot; 2833 S. Victory View Way, Boise</a>
     </div>
   </section>
 
@@ -882,7 +904,7 @@ const resourcesBody = `
         <div class="card">
           <h3>Lost &amp; Found Cats</h3>
           <p style="color:var(--muted);font-size:0.93rem;margin:10px 0 18px;">
-            Browse Simply Cats' Lost &amp; Found Catabase listings and steps to reunite lost pets quickly in the Treasure Valley.
+            Browse Simply Cats' Lost &amp; Found cat database listings and steps to reunite lost pets quickly in the Treasure Valley.
           </p>
           <a class="btn btn--outline btn--sm" href="${LINKS.lostFoundOfficial}" target="_blank" rel="noopener noreferrer">Lost &amp; Found Cats &rarr;</a>
         </div>
@@ -895,11 +917,13 @@ const resourcesBody = `
 // 7. ABOUT PAGE (about.html)
 // ============================================================
 const aboutBody = `
-  <section class="page-hero">
+  <section class="page-hero page-hero--photo">
+    <img class="page-hero-bg" src="assets/media/tour-lounge.webp" alt="Healthy tabby cat relaxing in a bright indoor room" width="1400" height="800" fetchpriority="high" decoding="async" />
     <div class="container">
       <span class="kicker kicker--dark">Boise, Idaho · 501(c)(3) Nonprofit</span>
       <h1>About Simply Cats Adoption Center</h1>
       <p>A cat-only, cageless, no-kill nonprofit dedicated to giving every cat the time, medical care, and thoughtful matchmaking they deserve.</p>
+      <a class="page-hero-phone" href="tel:12083437177">${PHONE_SVG} (208) 343-7177 &middot; 2833 S. Victory View Way, Boise</a>
     </div>
   </section>
 
@@ -1000,7 +1024,7 @@ const PAGES = [
     title: "Simply Cats | Cageless, No-Kill Cat Adoption in Boise",
     description: "Simply Cats Adoption Center is Boise's cageless, no-kill feline adoption center. Meet adoptable cats, learn how to adopt, foster, volunteer, or donate.",
     bodyHtml: indexBody,
-    extraHead: '<link rel="preload" as="image" fetchpriority="high" href="assets/media/door-cat.webp" media="(min-width: 861px)" />\n  <link rel="preload" as="image" fetchpriority="high" href="assets/media/door-cat-mobile.webp" media="(max-width: 860px)" />\n  <link rel="stylesheet" href="css/home.css?v=20270101" />',
+    extraHead: '<link rel="preload" as="image" fetchpriority="high" href="assets/media/door-cat.webp" media="(min-width: 861px)" />\n  <link rel="preload" as="image" fetchpriority="high" href="assets/media/door-cat-mobile.webp" media="(max-width: 860px)" />\n  <link rel="stylesheet" href="css/home.css?v=20270101b" />',
   },
   {
     file: "adopt.html",
@@ -1187,7 +1211,7 @@ function decorate(html, file) {
 }
 
 for (const p of PAGES) {
-  const html = decorate(layout(p), p.file);
+  const html = layout(p);
   fs.writeFileSync(path.join(OUT_DIR, p.file), html, "utf8");
   console.log("Generated", p.file, html.length, "bytes");
 }

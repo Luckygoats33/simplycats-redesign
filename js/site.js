@@ -146,3 +146,32 @@ window.addEventListener("hashchange", () => {
   const offset = (header ? header.getBoundingClientRect().height : 74) + 12;
   window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset), behavior: "instant" });
 });
+
+
+// 6. Inline Short Donate Preset Widgets ($25 / $50 / $100 / Other)
+(function () {
+  "use strict";
+  const NOTES = {
+    "25": "$25 helps provide essential vaccinations and a microchip for an incoming cat.",
+    "50": "$50 supports a neuter procedure for a cat in Simply Cats’ care.",
+    "100": "$100 supports a spay procedure for a cat in Simply Cats’ care.",
+    "other": "Choose any custom amount on Simply Cats’ secure DonorPerfect donation page."
+  };
+  document.querySelectorAll("[data-donate-widget]").forEach((widget) => {
+    const btns = Array.from(widget.querySelectorAll("[data-amt]"));
+    const note = widget.querySelector("[data-amt-note]");
+    const cta = widget.querySelector("[data-amt-cta]");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const amt = btn.dataset.amt;
+        btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        if (note && NOTES[amt]) note.textContent = NOTES[amt];
+        if (cta) {
+          cta.textContent = amt === "other"
+            ? "Choose Amount on DonorPerfect"
+            : `Give $${amt} on DonorPerfect`;
+        }
+      });
+    });
+  });
+})();

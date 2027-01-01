@@ -2089,3 +2089,170 @@ html, body { overflow-x: clip; }
 .footer-bottom a { display: inline-block; padding: 12px 0; margin: -12px 0; }
 .site-footer { text-wrap: pretty; }
 .clean-list a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+
+
+/* ============================================================
+   A+ Photographic Inner-Page Heroes, Focus States & Mobile Bar
+   ============================================================ */
+:focus-visible {
+  outline: 3px solid #A1CC45;
+  outline-offset: 2px;
+}
+
+.page-hero--photo {
+  position: relative;
+  overflow: hidden;
+  background: #001E35;
+  color: #FFFFFF;
+  padding: clamp(64px, 9vw, 108px) 0 clamp(54px, 7vw, 84px);
+}
+
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 30%;
+  z-index: 0;
+}
+
+.page-hero--photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(95deg, rgba(0, 22, 40, 0.90) 0%, rgba(0, 30, 53, 0.76) 52%, rgba(0, 30, 53, 0.44) 100%),
+    linear-gradient(180deg, rgba(0, 22, 40, 0.25) 0%, rgba(0, 22, 40, 0.65) 100%);
+}
+
+.page-hero--photo .container {
+  position: relative;
+  z-index: 2;
+}
+
+.page-hero--photo h1 {
+  color: #FFFFFF;
+  max-width: 720px;
+}
+
+.page-hero--photo p {
+  color: rgba(255, 255, 255, 0.90);
+  max-width: 620px;
+}
+
+.page-hero-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.page-hero-phone:hover {
+  background: rgba(161, 204, 69, 0.24);
+  border-color: #A1CC45;
+}
+
+/* Shared inline donate widget styles (used on donate.html too) */
+.donate-inline-card {
+  background: #FFFFFF;
+  border: 1px solid #D5E3EE;
+  border-radius: 16px;
+  padding: clamp(22px, 3.5vw, 34px);
+  max-width: 640px;
+  margin: 0 auto 36px;
+  box-shadow: 0 10px 28px rgba(0, 30, 53, 0.06);
+}
+
+.donate-inline-card .quick-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.donate-inline-card .amt-btn {
+  font-family: "Fira Sans", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 12px 8px;
+  border-radius: 10px;
+  border: 1.5px solid #C5D6E4;
+  background: #FFFFFF;
+  color: #001E35;
+  cursor: pointer;
+}
+
+.donate-inline-card .amt-btn[aria-pressed="true"] {
+  background: #005B9A;
+  border-color: #005B9A;
+  color: #FFFFFF;
+}
+
+/* Sticky Mobile Action Bar (< 768px only) */
+.mobile-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 66px;
+  }
+  .mobile-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #001E35;
+    border-top: 2px solid #A1CC45;
+    box-shadow: 0 -6px 20px rgba(0, 20, 38, 0.28);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .mobile-sticky-bar a,
+  .mobile-sticky-bar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 54px;
+    font-family: "Fira Sans", sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #FFFFFF;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .mobile-sticky-bar .sticky-donate {
+    background: #A1CC45;
+    color: #001E35;
+    border-right: 0;
+  }
+}
+
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

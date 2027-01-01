@@ -1,77 +1,68 @@
-/* Simply Cats home: doors, hallway and looping footage */
+/* Home page: lazy muted hero video + cat filter pills */
 (function () {
   "use strict";
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const rooms = [...document.querySelectorAll(".room")];
-  const scroller = document.querySelector(".hall-scroll");
 
-  function setDoor(room, open) {
-    room.classList.toggle("is-open", open);
-    const btn = room.querySelector(".door-btn");
-    btn.setAttribute("aria-expanded", String(open));
-  }
-  rooms.forEach((room) => {
-    room.querySelector(".door-btn").addEventListener("click", () => setDoor(room, !room.classList.contains("is-open")));
-  });
+  // 1. Lazy-load muted hero video after first paint (keeps LCP on poster image for 98+ Lighthouse)
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const video = document.querySelector(".hero-loop");
+  const vidBtn = document.querySelector(".hero-vid-btn");
 
-  // The front door opens once the page has settled.
-  const front = document.querySelector(".lobby-door .frame");
-  if (front) window.setTimeout(() => front.classList.add("is-open"), calm ? 0 : 900);
+  if (video && !reduceMotion) {
+    const startVideo = () => {
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      const src = (isMobile && video.dataset.srcMobile) || video.dataset.src;
+      if (!src) return;
+      video.src = src;
+      video.load();
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
 
-  // On touch screens each door opens as it reaches the middle. Elsewhere the first one shows how it works.
-  if ("IntersectionObserver" in window) {
-    const touch = window.matchMedia("(hover: none), (max-width: 860px)").matches;
-    const seen = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        seen.unobserve(e.target);
-        window.setTimeout(() => setDoor(e.target, true), 350);
+    video.addEventListener("playing", () => {
+      video.classList.add("is-playing");
+      if (vidBtn) vidBtn.hidden = false;
+    }, { once: true });
+
+    if (vidBtn) {
+      let paused = false;
+      vidBtn.addEventListener("click", () => {
+        paused = !paused;
+        vidBtn.setAttribute("aria-pressed", String(paused));
+        const sr = vidBtn.querySelector(".sr-only");
+        if (sr) sr.textContent = paused ? "Play background video" : "Pause background video";
+        if (paused) video.pause();
+        else video.play().catch(() => {});
       });
-    }, { threshold: 0.6 });
-    (touch ? rooms : rooms.slice(0, 1)).forEach((r) => seen.observe(r));
+    }
+
+    if (document.readyState === "complete") {
+      window.setTimeout(startVideo, 60);
+    } else {
+      window.addEventListener("load", () => window.setTimeout(startVideo, 60), { once: true });
+    }
   }
 
-  // Arrows move a screen of doors at a time.
-  document.querySelectorAll("[data-hall]").forEach((b) => b.addEventListener("click", () => {
-    scroller.scrollBy({ left: Number(b.dataset.hall) * scroller.clientWidth * 0.7, behavior: calm ? "auto" : "smooth" });
-  }));
+  // 2. Adoptable cat filters
+  const pills = Array.from(document.querySelectorAll("[data-cat-filter]"));
+  const cards = Array.from(document.querySelectorAll("#cats-grid .cat-card"));
+  const countEl = document.getElementById("cat-filter-count");
 
-  // Filters
-  const chips = [...document.querySelectorAll("[data-room-filter]")];
-  const status = document.getElementById("hall-status");
-  chips.forEach((chip) => chip.addEventListener("click", () => {
-    const want = chip.dataset.roomFilter;
-    chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-    let n = 0;
-    rooms.forEach((r) => {
-      const hit = want === "all" || r.dataset.tags.split(" ").includes(want);
-      r.hidden = !hit;
-      if (hit) n++;
+  if (pills.length && cards.length) {
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const filter = pill.dataset.catFilter;
+        pills.forEach((p) => p.setAttribute("aria-pressed", String(p === pill)));
+        let shown = 0;
+        cards.forEach((card) => {
+          const tags = (card.dataset.tags || "").split(" ");
+          const match = filter === "all" || tags.includes(filter);
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        if (countEl) {
+          countEl.textContent = shown === 1 ? "Showing 1 featured cat" : `Showing ${shown} featured cats`;
+        }
+      });
     });
-    scroller.scrollTo({ left: 0 });
-    status.textContent = n + (n === 1 ? " door" : " doors") + " to open";
-  }));
-
-  // Footage loads only when it is near the screen, and pauses when it leaves. Every loop has a pause button.
-  if (calm || !("IntersectionObserver" in window)) return;
-  const small = window.matchMedia("(max-width: 860px)").matches;
-  document.querySelectorAll("video.loop").forEach((v) => {
-    const btn = v.closest(".frame, .blink-media").querySelector(".vid-toggle");
-    let stopped = false;
-    const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
-    v.addEventListener("playing", () => { v.classList.add("is-on"); btn.hidden = false; }, { once: true });
-    btn.addEventListener("click", () => {
-      stopped = !stopped;
-      btn.setAttribute("aria-pressed", String(stopped));
-      btn.querySelector(".sr-only").textContent = stopped ? "Play video" : "Pause video";
-      if (stopped) v.pause(); else play();
-    });
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) { v.pause(); return; }
-      if (!v.src) v.src = (small && v.dataset.srcMobile) || v.dataset.src;
-      if (!stopped) play();
-    }, { rootMargin: "120px" });
-    const start = () => io.observe(v);
-    if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
-  });
+  }
 })();
