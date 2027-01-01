@@ -373,7 +373,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
 
       <div class="footer-bottom">
         <span>&copy; 2026 Simply Cats Adoption Center · Boise, Idaho</span>
-        <span>Hero video: <a href="https://www.pexels.com/video/a-cat-with-a-white-face-and-blue-eyes-27543030/" target="_blank" rel="noopener noreferrer">Eudes cs via Pexels</a></span>
+        <span>Hero video: <a href="https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/" target="_blank" rel="noopener noreferrer">Engin Akyurt via Pexels</a></span>
         <span>Concept redesign by Support Wellness Global — not the official site (<a href="${LINKS.official}" target="_blank" rel="noopener noreferrer">visit simplycats.org</a>).</span>
       </div>
     </div>
@@ -491,7 +491,7 @@ const indexBody = `
   <section id="cats" class="section">
     <div class="container">
       <div class="section-head">
-        <span class="kicker">Live from Simply Cats' Catabase</span>
+        <span class="kicker">Available now</span>
         <h2>Meet Adoptable Cats in Boise</h2>
         <p>
           Every cat adopted from Simply Cats is spayed or neutered, microchipped, tested for FIV/FeLV, treated for parasites, and current on age-appropriate vaccinations. Adoptions are by appointment only.
