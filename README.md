@@ -12,3 +12,5 @@ All text, statistics, adoption fees, hours, contact details, forms, and cat prof
 - Monetary Donation (DonorPerfect & PayPal), Sponsorships, Wish Lists (Amazon, Chewy, Walmart), Donate Supplies, Legacy Giving
 - Community Resources (Low-Cost Spay/Neuter Vouchers, Rehome/Surrender, TNR, Crisis Care, Lost & Found)
 - Hero background video: real-cat stock footage by Hatice Kesnik via Pexels (https://www.pexels.com/video/adorable-orange-tabby-cat-sleeping-peacefully-31032885/)
+
+Brand colors and fonts are documented in [BRAND.md](BRAND.md).

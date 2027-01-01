@@ -245,14 +245,15 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#005B9A" />
   <meta name="robots" content="noindex, nofollow" />
   <title>${title}</title>
   <meta name="description" content="${description}" />
   <link rel="icon" type="image/png" href="assets/simply-cats-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" /></noscript>
   <link rel="stylesheet" href="css/styles.css" />
   ${extraHead}
 </head>
@@ -307,13 +308,13 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
             <img src="assets/simply-cats-logo.png" alt="Simply Cats Adoption Center" width="60" height="46" style="background:#FFFFFF;padding:4px 6px;border-radius:8px;" />
             <span class="brand-text">
               <span class="brand-name" style="color:#FFFFFF;">Simply Cats</span>
-              <span class="brand-sub" style="color:#C7DAD7;">Cageless, No-Kill Adoption Center</span>
+              <span class="brand-sub" style="color:#D3E3EF;">Cageless, No-Kill Adoption Center</span>
             </span>
           </a>
-          <p style="font-size:0.93rem;color:#D5E2E0;max-width:22rem;margin-top:8px;">
+          <p style="font-size:0.93rem;color:#E6F0F7;max-width:22rem;margin-top:8px;">
             We save cats from suffering or euthanasia by practicing and promoting high standards of care and creating successful adoptions.
           </p>
-          <p style="font-size:0.88rem;color:#C7DAD7;margin-top:12px;">
+          <p style="font-size:0.88rem;color:#D3E3EF;margin-top:12px;">
             501(c)(3) Nonprofit · EIN: 82-0445263<br />
             No government funding — 100% community supported.
           </p>
@@ -353,8 +354,8 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
             <li><a href="${LINKS.maps}" target="_blank" rel="noopener noreferrer">2833 S. Victory View Way<br />Boise, Idaho 83709</a></li>
             <li><a href="tel:12083437177">Phone: (208) 343-7177</a></li>
             <li><a href="mailto:info@simplycats.org">Email: info@simplycats.org</a></li>
-            <li style="color:#C7DAD7;font-size:0.88rem;padding-top:6px;">Fax: (208) 376-3021</li>
-            <li style="color:#C7DAD7;font-size:0.88rem;padding-top:4px;">Adoptions (by appt):<br />Tue–Sat, 12:00 PM – 5:00 PM</li>
+            <li style="color:#D3E3EF;font-size:0.88rem;padding-top:6px;">Fax: (208) 376-3021</li>
+            <li style="color:#D3E3EF;font-size:0.88rem;padding-top:4px;">Adoptions (by appt):<br />Tue–Sat, 12:00 PM – 5:00 PM</li>
           </ul>
         </div>
       </div>
@@ -722,10 +723,10 @@ const indexBody = `
           <span class="kicker">Boise Adoption Center</span>
           <h2>Visit &amp; Contact Simply Cats</h2>
           <ul class="clean-list" style="margin-top:18px;">
-            <li><span>Address</span><span style="text-align:right;"><a href="${LINKS.maps}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--teal-dark);">2833 S. Victory View Way<br />Boise, Idaho 83709</a></span></li>
-            <li><span>Phone</span><span><a href="tel:12083437177" style="font-weight:800;color:var(--teal-dark);">(208) 343-7177</a></span></li>
+            <li><span>Address</span><span style="text-align:right;"><a href="${LINKS.maps}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--primary-dark);">2833 S. Victory View Way<br />Boise, Idaho 83709</a></span></li>
+            <li><span>Phone</span><span><a href="tel:12083437177" style="font-weight:800;color:var(--primary-dark);">(208) 343-7177</a></span></li>
             <li><span>Fax</span><span style="color:var(--muted);">(208) 376-3021</span></li>
-            <li><span>Email</span><span><a href="mailto:info@simplycats.org" style="text-decoration:underline;font-weight:700;color:var(--teal-dark);">info@simplycats.org</a></span></li>
+            <li><span>Email</span><span><a href="mailto:info@simplycats.org" style="text-decoration:underline;font-weight:700;color:var(--primary-dark);">info@simplycats.org</a></span></li>
             <li><span>501(c)(3) EIN</span><span style="font-weight:700;">82-0445263</span></li>
           </ul>
           <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;">
@@ -744,7 +745,7 @@ const indexBody = `
             <li><span><strong>Surrender / Intake</strong> (by appt)</span><span class="price-tag">Mon–Fri, 9 AM–5 PM</span></li>
           </ul>
           <p style="font-size:0.88rem;color:var(--muted);margin-top:16px;">
-            Need to rehome or surrender a cat? Review our <a href="resources.html#rehome" style="text-decoration:underline;color:var(--terra-ink);font-weight:700;">Rehoming &amp; Surrender Guide</a> first.
+            Need to rehome or surrender a cat? Review our <a href="resources.html#rehome" style="text-decoration:underline;color:var(--accent-ink);font-weight:700;">Rehoming &amp; Surrender Guide</a> first.
           </p>
         </div>
       </div>
@@ -808,7 +809,7 @@ const adoptBody = `
       </div>
       <div class="grid-2">
         <ol class="step-list">
-          <li class="step-item"><span class="step-num">1</span><div><h3>Browse Adoptable Cats</h3><p style="color:var(--muted);font-size:0.94rem;">View current cats on our <a href="${LINKS.catabase}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--teal-dark);">Catabase</a> or watch our Feline Friday Cat Tour.</p></div></li>
+          <li class="step-item"><span class="step-num">1</span><div><h3>Browse Adoptable Cats</h3><p style="color:var(--muted);font-size:0.94rem;">View current cats on our <a href="${LINKS.catabase}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--primary-dark);">Catabase</a> or watch our Feline Friday Cat Tour.</p></div></li>
           <li class="step-item"><span class="step-num">2</span><div><h3>Complete the Meet Your Match™ Survey</h3><p style="color:var(--muted);font-size:0.94rem;">Complete the ASPCA Meet Your Match™ survey to identify compatible Feline-alities™, then scroll to the bottom of your results to submit the Become a Potential Adopter form.</p></div></li>
           <li class="step-item"><span class="step-num">3</span><div><h3>Application Review (2–3 Days)</h3><p style="color:var(--muted);font-size:0.94rem;">Our Adoption Team reviews forms Tuesday–Saturday (12–5 PM) and contacts you by email with next steps.</p></div></li>
           <li class="step-item"><span class="step-num">4</span><div><h3>Schedule Your Meet &amp; Greet</h3><p style="color:var(--muted);font-size:0.94rem;">Reply to our email to book your focused, one-on-one in-person appointment.</p></div></li>
@@ -845,7 +846,7 @@ const adoptBody = `
         <span class="kicker">Post-Adoption Support &amp; Returns</span>
         <h2>If Challenges Come Up After Adoption</h2>
         <p style="color:var(--muted);margin-top:10px;">
-          We want every match to last a lifetime. If you experience challenges, contact our Adoption Team first at <a href="mailto:info@simplycats.org" style="text-decoration:underline;font-weight:700;color:var(--teal-dark);">info@simplycats.org</a> for behavior guidance and resources. If a situation cannot be resolved, we ask adopters to return cats to Simply Cats (rather than another shelter) by completing an intake application. Adoption fees are non-refundable and surrenders are subject to a surrender fee at the time of appointment.
+          We want every match to last a lifetime. If you experience challenges, contact our Adoption Team first at <a href="mailto:info@simplycats.org" style="text-decoration:underline;font-weight:700;color:var(--primary-dark);">info@simplycats.org</a> for behavior guidance and resources. If a situation cannot be resolved, we ask adopters to return cats to Simply Cats (rather than another shelter) by completing an intake application. Adoption fees are non-refundable and surrenders are subject to a surrender fee at the time of appointment.
         </p>
       </div>
     </div>
@@ -1192,7 +1193,7 @@ const resourcesBody = `
           <p style="color:var(--muted);font-size:0.93rem;margin:10px 0 12px;">
             Short-term foster care for owned cats while families navigate a temporary crisis, keeping families together.
           </p>
-          <p style="font-size:0.86rem;font-weight:700;color:var(--terra-ink);margin-bottom:14px;">
+          <p style="font-size:0.86rem;font-weight:700;color:var(--accent-ink);margin-bottom:14px;">
             Status: Applications temporarily closed at capacity — check back as space opens.
           </p>
           <a class="btn btn--outline btn--sm" href="${LINKS.crisisCareOfficial}" target="_blank" rel="noopener noreferrer">Check Crisis Care Status &rarr;</a>
@@ -1274,10 +1275,10 @@ const aboutBody = `
         <div class="card">
           <h2>Location &amp; Contact</h2>
           <ul class="clean-list">
-            <li><span>Address</span><span><a href="${LINKS.maps}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--teal-dark);">2833 S. Victory View Way, Boise, ID 83709</a></span></li>
-            <li><span>Phone</span><span><a href="tel:12083437177" style="font-weight:800;color:var(--teal-dark);">(208) 343-7177</a></span></li>
+            <li><span>Address</span><span><a href="${LINKS.maps}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--primary-dark);">2833 S. Victory View Way, Boise, ID 83709</a></span></li>
+            <li><span>Phone</span><span><a href="tel:12083437177" style="font-weight:800;color:var(--primary-dark);">(208) 343-7177</a></span></li>
             <li><span>Fax</span><span>(208) 376-3021</span></li>
-            <li><span>Email</span><span><a href="mailto:info@simplycats.org" style="text-decoration:underline;font-weight:700;color:var(--teal-dark);">info@simplycats.org</a></span></li>
+            <li><span>Email</span><span><a href="mailto:info@simplycats.org" style="text-decoration:underline;font-weight:700;color:var(--primary-dark);">info@simplycats.org</a></span></li>
             <li><span>Tax ID (EIN)</span><span>82-0445263</span></li>
           </ul>
         </div>
