@@ -1,7 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { homeBody } from "./home.mjs";
 
-const OUT_DIR = "/workspace/simplycats-redesign";
+const OUT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const SITE = "https://luckygoats33.github.io/simplycats-redesign/";
 
 const LINKS = {
   official: "https://simplycats.org/",
@@ -110,7 +113,7 @@ const CATS = [
     badge: "Foster Home",
     room: "Adoption Foster",
     tags: ["adult"],
-    bio: "“A world-class snuggler, a great conversationalist, and one of the sweetest cats in the world—loves curling up under the covers.”",
+    bio: "“A world-class snuggler, a great conversationalist, and one of the sweetest cats in the world. Loves curling up under the covers.”",
     url: "https://simplycats.org/catabase/adoptable-cats/nubbs/12089",
     w: 470, h: 587,
   },
@@ -123,7 +126,7 @@ const CATS = [
     badge: "Foster Home",
     room: "Adoption Foster",
     tags: ["adult"],
-    bio: "“Just starting my socialization journey—looking for a patient, cat-savvy human and a welcoming young cat friend.”",
+    bio: "“Just starting my socialization journey. Looking for a patient, cat-savvy human and a welcoming young cat friend.”",
     url: "https://simplycats.org/catabase/adoptable-cats/morris2026/11899",
     w: 470, h: 704,
   },
@@ -206,27 +209,17 @@ const NAV_ITEMS = [
 const PHONE_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 const MENU_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
 
-function renderCatCard(cat) {
-  return `
-    <article class="cat-card" data-cat-tags="${cat.tags.join(" ")}">
-      <div class="cat-photo-wrap">
-        <img src="assets/cats/${cat.slug}.webp" alt="${cat.name}, ${cat.age} ${cat.coat} available for adoption at Simply Cats in Boise" width="${cat.w}" height="${cat.h}" loading="lazy" decoding="async" />
-        <span class="cat-badge">${cat.badge}</span>
-      </div>
-      <div class="cat-body">
-        <div class="cat-header">
-          <h3 class="cat-name">${cat.name}</h3>
-          <span class="cat-age">${cat.age}</span>
-        </div>
-        <p class="cat-meta">${cat.sex} · ${cat.coat}</p>
-        <p class="cat-bio">${cat.bio}</p>
-        <div class="cat-footer">
-          <span>${cat.room}</span>
-          <a href="${cat.url}" target="_blank" rel="noopener noreferrer">View Profile &rarr;</a>
-        </div>
-      </div>
-    </article>`;
-}
+const ORG_LD = {
+  "@context": "https://schema.org",
+  "@type": "AnimalShelter",
+  name: "Simply Cats Adoption Center",
+  url: "https://simplycats.org/",
+  telephone: "+1-208-343-7177",
+  email: "info@simplycats.org",
+  address: { "@type": "PostalAddress", streetAddress: "2833 S. Victory View Way", addressLocality: "Boise", addressRegion: "ID", postalCode: "83709", addressCountry: "US" },
+  openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "12:00", closes: "17:00" },
+  sameAs: [LINKS.facebook, LINKS.instagram, LINKS.youtube, LINKS.tiktok],
+};
 
 function layout({ file, title, description, bodyHtml, extraHead = "" }) {
   const navDesktop = NAV_ITEMS.map(item =>
@@ -249,7 +242,12 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
   <meta name="robots" content="noindex, nofollow" />
   <title>${title}</title>
   <meta name="description" content="${description}" />
+  <link rel="canonical" href="${SITE}${file === "index.html" ? "" : file}" />
+  <meta name="geo.region" content="US-ID" />
+  <meta name="geo.placename" content="Boise" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="${SITE}${file === "index.html" ? "" : file}" />
   <meta property="og:site_name" content="Simply Cats Adoption Center" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${description}" />
@@ -265,19 +263,21 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" /></noscript>
-  <link rel="stylesheet" href="css/styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="css/styles.css?v=20270101" />
   ${extraHead}
+  <script type="application/ld+json">${JSON.stringify(ORG_LD)}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="Simply Cats Adoption Center Home">
-        <img src="assets/simply-cats-logo.png" alt="Simply Cats logo" width="60" height="46" />
+      <a class="brand" href="index.html">
+        <img src="assets/simply-cats-logo.png" alt="Simply Cats home" width="60" height="46" />
         <span class="brand-text">
           <span class="brand-name">Simply Cats</span>
-          <span class="brand-sub">Boise, Idaho · Cageless &amp; No-Kill</span>
+          <span class="brand-sub">Cageless and no-kill in Boise</span>
         </span>
       </a>
 
@@ -327,7 +327,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
           </p>
           <p style="font-size:0.88rem;color:#D3E3EF;margin-top:12px;">
             501(c)(3) Nonprofit · EIN: 82-0445263<br />
-            No government funding — 100% community supported.
+            No government funding. 100% community supported.
           </p>
           <div class="footer-social" aria-label="Social Media">
             <a href="${LINKS.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -338,7 +338,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
         </div>
 
         <div class="footer-col">
-          <h3>Adopt &amp; Care</h3>
+          <h2>Adopt &amp; Care</h2>
           <ul class="footer-links">
             <li><a href="index.html#cats">Adoptable Cats</a></li>
             <li><a href="adopt.html">How to Adopt &amp; Fees</a></li>
@@ -349,7 +349,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
         </div>
 
         <div class="footer-col">
-          <h3>Get Involved</h3>
+          <h2>Get Involved</h2>
           <ul class="footer-links">
             <li><a href="donate.html">Donate &amp; Sponsor a Cat</a></li>
             <li><a href="donate.html#wishlists">Amazon, Chewy &amp; Walmart Wish Lists</a></li>
@@ -360,7 +360,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
         </div>
 
         <div class="footer-col">
-          <h3>Visit &amp; Contact</h3>
+          <h2>Visit &amp; Contact</h2>
           <ul class="footer-links">
             <li><a href="${LINKS.maps}" target="_blank" rel="noopener noreferrer">2833 S. Victory View Way<br />Boise, Idaho 83709</a></li>
             <li><a href="tel:12083437177">Phone: (208) 343-7177</a></li>
@@ -372,9 +372,9 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Simply Cats Adoption Center · Boise, Idaho</span>
-        <span>Hero video: <a href="https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/" target="_blank" rel="noopener noreferrer">Engin Akyurt via Pexels</a></span>
-        <span>Concept redesign by Support Wellness Global — not the official site (<a href="${LINKS.official}" target="_blank" rel="noopener noreferrer">visit simplycats.org</a>).</span>
+        <span>&copy; 2027 Simply Cats Adoption Center, Boise, Idaho</span>
+        <span>Video: <a href="https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/" target="_blank" rel="noopener noreferrer">Engin Akyurt</a>, Pexels. Not a cat in our care.</span>
+        <span>Concept redesign by Support Wellness Global, not the official site (<a href="${LINKS.official}" target="_blank" rel="noopener noreferrer">visit simplycats.org</a>).</span>
       </div>
     </div>
   </footer>
@@ -422,7 +422,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
     </div>
   </div>
 
-  <script src="js/site.js" defer></script>
+  <script src="js/site.js?v=20270101" defer></script>${file === "index.html" ? '\n  <script src="js/home.js?v=20270101" defer></script>' : ""}
 </body>
 </html>`;
 }
@@ -430,339 +430,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
 // ============================================================
 // 1. HOME PAGE (index.html)
 // ============================================================
-const indexBody = `
-  <section class="hero">
-    <div class="hero-media">
-      <picture>
-        <source media="(max-width: 767px)" srcset="assets/media/hero-poster-mobile.webp" />
-        <img class="hero-poster" src="assets/media/hero-poster.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="sync" />
-      </picture>
-      <video id="hero-video" class="hero-video" muted loop playsinline preload="none" width="1280" height="720" data-src-desktop="assets/media/hero-desktop.mp4" data-src-mobile="assets/media/hero-mobile.mp4" aria-hidden="true"></video>
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <div class="hero-content">
-        <span class="kicker kicker--dark">Boise, Idaho · Cageless &amp; No-Kill · <span class="kicker-est">Est. 501(c)(3)</span></span>
-        <h1>Cageless, No-Kill Feline Adoption Center in Boise</h1>
-        <p class="hero-lead">
-          We save cats from suffering or euthanasia by practicing and promoting high standards of care and creating successful adoptions across 13 cageless rooms with indoor–outdoor catios.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="#cats">Meet Adoptable Cats</a>
-          <a class="btn btn--teal" href="adopt.html">How to Adopt</a>
-          <button type="button" class="btn btn--outline-light" data-open-donate data-amount="25">Donate Now</button>
-        </div>
-        <div class="hero-trust">
-          <span>Adoptions by appointment: Tue–Sat, 12–5 PM</span>
-          <span>Call <a href="tel:12083437177">(208) 343-7177</a></span>
-          <span>2833 S. Victory View Way, Boise</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="stats-band" aria-label="Simply Cats Impact Numbers">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-num">917</div>
-          <div class="stat-label">2026 Adoptions</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">923</div>
-          <div class="stat-label">2025 Adoptions</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">937</div>
-          <div class="stat-label">2025 Cats Taken In</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">13</div>
-          <div class="stat-label">Cageless Catio Rooms</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">350+</div>
-          <div class="stat-label">Volunteers &amp; Fosters</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="cats" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Available now</span>
-        <h2>Meet Adoptable Cats in Boise</h2>
-        <p>
-          Every cat adopted from Simply Cats is spayed or neutered, microchipped, tested for FIV/FeLV, treated for parasites, and current on age-appropriate vaccinations. Adoptions are by appointment only.
-        </p>
-      </div>
-
-      <div class="filter-bar" role="group" aria-label="Filter featured cats">
-        <button type="button" class="filter-chip" data-cat-filter="all" aria-pressed="true">All Featured (12)</button>
-        <button type="button" class="filter-chip" data-cat-filter="kitten" aria-pressed="false">Kittens</button>
-        <button type="button" class="filter-chip" data-cat-filter="adult" aria-pressed="false">Teens &amp; Adults</button>
-        <button type="button" class="filter-chip" data-cat-filter="senior" aria-pressed="false">Seniors (10+)</button>
-        <button type="button" class="filter-chip" data-cat-filter="bonded" aria-pressed="false">Bonded &amp; Family Pairs</button>
-      </div>
-      <p id="cat-filter-count" style="font-size:0.9rem;color:var(--muted);margin-bottom:18px;font-weight:600;">Showing 12 of 12 featured cats</p>
-
-      <div class="cat-grid">
-        ${CATS.map(renderCatCard).join("")}
-      </div>
-
-      <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-        <a class="btn btn--teal" href="${LINKS.catabase}" target="_blank" rel="noopener noreferrer">Browse All Adoptable Cats on Simply Cats &rarr;</a>
-        <a class="btn btn--outline" href="${LINKS.mymSurvey}" target="_blank" rel="noopener noreferrer">Start Meet Your Match™ Survey</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="help" class="section section--alt">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker kicker--warm">Four Ways to Save Lives</span>
-        <h2>Adopt, Foster, Volunteer, or Give</h2>
-        <p>
-          Simply Cats operates 365 days a year with zero government funding. Over 200 active in-shelter volunteers, 150 foster families, and community donors make it possible to help more than 1,000 cats each year.
-        </p>
-      </div>
-
-      <div class="path-grid">
-        <article class="path-card">
-          <div class="path-card-img">
-            <img src="assets/media/banner-adopt.webp" alt="Cat relaxing at Simply Cats Adoption Center" width="960" height="573" loading="lazy" decoding="async" />
-          </div>
-          <div class="path-card-body">
-            <h3>Adopt a Cat</h3>
-            <p>Take our ASPCA Meet Your Match™ survey, schedule a calm one-on-one Meet &amp; Greet, and bring home a vetted companion with a starter kit.</p>
-            <a class="btn btn--teal btn--sm" href="adopt.html">Adoption Guide &amp; Fees</a>
-          </div>
-        </article>
-
-        <article class="path-card">
-          <div class="path-card-img">
-            <img src="assets/cats/ashley.webp" alt="Ashley, a 3-month-old dilute orange foster kitten at Simply Cats" width="470" height="626" loading="lazy" decoding="async" style="object-position:center 22%;" />
-          </div>
-          <div class="path-card-body">
-            <h3>Become a Foster</h3>
-            <p>Open a quiet room for orphaned kittens or cats needing extra care. Simply Cats supplies all food, litter, medical care, and guidance.</p>
-            <a class="btn btn--outline btn--sm" href="foster.html">Foster Requirements</a>
-          </div>
-        </article>
-
-        <article class="path-card">
-          <div class="path-card-img">
-            <img src="assets/media/banner-shelter.webp" alt="Cageless adoption room at Simply Cats in Boise" width="960" height="442" loading="lazy" decoding="async" />
-          </div>
-          <div class="path-card-body">
-            <h3>Volunteer</h3>
-            <p>Join 200+ volunteers ages 12+ helping 365 days a year in Core weekly shifts, flexible Flex roles, or Virtual support.</p>
-            <a class="btn btn--outline btn--sm" href="volunteer.html">Volunteer Roles</a>
-          </div>
-        </article>
-
-        <article class="path-card">
-          <div class="path-card-img">
-            <img src="assets/media/banner-match.webp" alt="Simply Cats feline portrait" width="944" height="755" loading="lazy" decoding="async" style="object-position:center 25%;" />
-          </div>
-          <div class="path-card-body">
-            <h3>Donate &amp; Sponsor</h3>
-            <p>Fund meals, vaccines, spay/neuter surgeries, or medical care through one-time gifts, monthly Rescue Partner giving, or wish lists.</p>
-            <button type="button" class="btn btn--primary btn--sm" data-open-donate data-amount="50">Make a Gift</button>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="adopt-process" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Thoughtful Matchmaking</span>
-        <h2>How Adoption Works at Simply Cats</h2>
-        <p>Adoptions are by appointment only so visitors and cats enjoy a calm, unhurried Meet &amp; Greet. Applications remain valid for 30 days.</p>
-      </div>
-
-      <div class="grid-2">
-        <ol class="step-list">
-          <li class="step-item">
-            <span class="step-num">1</span>
-            <div>
-              <h3>Explore Adoptable Cats</h3>
-              <p style="color:var(--muted);font-size:0.94rem;">Browse current cats above or on Simply Cats' full Catabase, and learn about ASPCA Meet Your Match™ Feline-alities.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num">2</span>
-            <div>
-              <h3>Complete Meet Your Match™ &amp; Interest Forms</h3>
-              <p style="color:var(--muted);font-size:0.94rem;">Take the online survey, then scroll to the bottom of your results to submit the Become a Potential Adopter form. Adopters must be 18+.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num">3</span>
-            <div>
-              <h3>Watch Your Email (2–3 Business Days)</h3>
-              <p style="color:var(--muted);font-size:0.94rem;">Our Adoption Team reviews forms Tuesday–Saturday (12–5 PM) and emails next steps. Check your spam/junk folder too.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-num">4</span>
-            <div>
-              <h3>Schedule &amp; Attend Your Meet &amp; Greet</h3>
-              <p style="color:var(--muted);font-size:0.94rem;">Reply to schedule your in-person appointment, meet your matches, review medical history, and head home with a starter kit (food sample, toys, and a handmade blanket).</p>
-            </div>
-          </li>
-        </ol>
-
-        <div class="card card--tint" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
-          <div>
-            <span class="kicker" style="background:#FFFFFF;">Adoption Fees &amp; Included Care</span>
-            <h3>Transparent, All-Inclusive Fees</h3>
-            <p style="color:var(--muted);font-size:0.94rem;margin-top:8px;">
-              All adopted cats must remain indoors. Every fee covers spay/neuter, microchip, FIV/FeLV testing, parasite treatment, vaccinations, and a starter kit.
-            </p>
-            <ul class="clean-list">
-              <li><span>Kittens (up to 6 months)</span><span class="price-tag">$90</span></li>
-              <li><span>Teens &amp; Adults (6 mos – 9 yrs)</span><span class="price-tag">$80</span></li>
-              <li><span>Seniors (10 years &amp; older)</span><span class="price-tag">$35</span></li>
-              <li><span>Seniors for Seniors Program</span><span class="price-tag">$25</span></li>
-              <li><span>Pets for Vets Program</span><span class="price-tag">$50</span></li>
-              <li><span>Purebred Cats (any age)</span><span class="price-tag">Fee varies</span></li>
-            </ul>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;">
-            <a class="btn btn--teal" href="${LINKS.mymSurvey}" target="_blank" rel="noopener noreferrer">Start Meet Your Match™ Survey</a>
-            <a class="btn btn--outline" href="adopt.html">Full Adoption Details</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="donate-impact" class="section section--dark">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker kicker--dark">Every Dollar Saves Lives</span>
-        <h2>See What Your Gift Provides</h2>
-        <p>Select any impact level to open our quick donation options, or shop Simply Cats' official supply wish lists directly.</p>
-      </div>
-
-      <div class="impact-grid">
-        <button type="button" class="impact-tile" data-open-donate data-amount="10">
-          <span class="impact-amt">$10</span>
-          <span class="impact-desc">Helps feed a cat for a month</span>
-        </button>
-        <button type="button" class="impact-tile" data-open-donate data-amount="25">
-          <span class="impact-amt">$25</span>
-          <span class="impact-desc">Provides vaccinations &amp; a microchip</span>
-        </button>
-        <button type="button" class="impact-tile" data-open-donate data-amount="50">
-          <span class="impact-amt">$50</span>
-          <span class="impact-desc">Supports a neuter procedure</span>
-        </button>
-        <button type="button" class="impact-tile" data-open-donate data-amount="100">
-          <span class="impact-amt">$100</span>
-          <span class="impact-desc">Supports a spay procedure</span>
-        </button>
-        <button type="button" class="impact-tile" data-open-donate data-amount="200">
-          <span class="impact-amt">$200</span>
-          <span class="impact-desc">Cares for an entire litter of kittens</span>
-        </button>
-      </div>
-
-      <div style="display:flex;flex-wrap:wrap;gap:12px;">
-        <a class="btn btn--primary" href="${LINKS.donateOneTime}" target="_blank" rel="noopener noreferrer">One-Time Donation</a>
-        <a class="btn btn--outline-light" href="${LINKS.donateMonthly}" target="_blank" rel="noopener noreferrer">Monthly Rescue Partner</a>
-        <a class="btn btn--outline-light" href="${LINKS.amazonWish}" target="_blank" rel="noopener noreferrer">Amazon Wish List</a>
-        <a class="btn btn--outline-light" href="${LINKS.chewyWish}" target="_blank" rel="noopener noreferrer">Chewy Wish List</a>
-        <a class="btn btn--outline-light" href="${LINKS.walmartWish}" target="_blank" rel="noopener noreferrer">Walmart Wish List</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--white" aria-label="Community Partners and Sponsors">
-    <div class="container">
-      <div class="section-head" style="text-align:center;margin-inline:auto;">
-        <span class="kicker">Trusted Partners</span>
-        <h2>Supported by Feline Welfare Leaders</h2>
-      </div>
-      <div class="sponsors-grid">
-        <a class="sponsor-link" href="http://www.thejacksongalaxyproject.org/About-Us/Programs/Cat-Pawsitive" target="_blank" rel="noopener noreferrer">
-          <img src="assets/sponsors/cat-pawsitive-pro.png" alt="Cat Pawsitive Pro — The Jackson Galaxy Project" width="135" height="136" loading="lazy" />
-        </a>
-        <a class="sponsor-link" href="https://nutrisourcepetfoods.com/homepage" target="_blank" rel="noopener noreferrer">
-          <img src="assets/sponsors/nutri-source.png" alt="NutriSource Pet Foods" width="167" height="135" loading="lazy" />
-        </a>
-        <a class="sponsor-link" href="https://www.felinerightathome.com" target="_blank" rel="noopener noreferrer">
-          <img src="assets/sponsors/feline-right-at-home.png" alt="Feline Right At Home" width="640" height="223" loading="lazy" />
-        </a>
-        <a class="sponsor-link" href="https://www.bissellpetfoundation.org/" target="_blank" rel="noopener noreferrer">
-          <img src="assets/sponsors/bissell-pet-foundation.jpg" alt="Bissell Pet Foundation" width="250" height="115" loading="lazy" />
-        </a>
-        <a class="sponsor-link" href="https://zamzows.com/" target="_blank" rel="noopener noreferrer">
-          <img src="assets/sponsors/zamzows.png" alt="Zamzows" width="300" height="99" loading="lazy" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="newsletter" class="section section--alt">
-    <div class="container">
-      <div class="newsletter-box">
-        <div>
-          <span class="kicker">Stay in Touch</span>
-          <h2>Sign Up for the Simply Cats Newsletter</h2>
-          <p style="color:var(--muted);margin-top:8px;">Get adoption success stories, kitten season updates, and Boise shelter news straight from Simply Cats' official mailing list.</p>
-        </div>
-        <form class="newsletter-form" name="ccoptin" action="https://visitor.constantcontact.com/d.jsp" method="post" target="_blank" rel="noopener noreferrer">
-          <input type="hidden" name="m" value="1103332655200" />
-          <input type="hidden" name="p" value="oi" />
-          <label for="nl-email" class="skip-link">Email Address</label>
-          <input id="nl-email" type="email" name="ea" placeholder="Enter your email address" required autocomplete="email" />
-          <button type="submit" name="go" class="btn btn--teal">Subscribe</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section id="visit" class="section">
-    <div class="container">
-      <div class="grid-2">
-        <div class="card">
-          <span class="kicker">Boise Adoption Center</span>
-          <h2>Visit &amp; Contact Simply Cats</h2>
-          <ul class="clean-list" style="margin-top:18px;">
-            <li><span>Address</span><span style="text-align:right;"><a href="${LINKS.maps}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;color:var(--primary-dark);">2833 S. Victory View Way<br />Boise, Idaho 83709</a></span></li>
-            <li><span>Phone</span><span><a href="tel:12083437177" style="font-weight:800;color:var(--primary-dark);">(208) 343-7177</a></span></li>
-            <li><span>Fax</span><span style="color:var(--muted);">(208) 376-3021</span></li>
-            <li><span>Email</span><span><a href="mailto:info@simplycats.org" style="text-decoration:underline;font-weight:700;color:var(--primary-dark);">info@simplycats.org</a></span></li>
-            <li><span>501(c)(3) EIN</span><span style="font-weight:700;">82-0445263</span></li>
-          </ul>
-          <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;">
-            <a class="btn btn--teal btn--sm" href="${LINKS.maps}" target="_blank" rel="noopener noreferrer">Get Directions</a>
-            <a class="btn btn--outline btn--sm" href="mailto:info@simplycats.org">Email Simply Cats</a>
-          </div>
-        </div>
-
-        <div class="card card--warm">
-          <span class="kicker kicker--warm" style="background:#FFFFFF;">Hours of Operation</span>
-          <h2>Appointments &amp; Retail Hours</h2>
-          <ul class="clean-list" style="margin-top:18px;">
-            <li><span><strong>Adoptions</strong> (by appointment)</span><span class="price-tag">Tue–Sat, 12–5 PM</span></li>
-            <li><span><strong>Retail Shop</strong> (no appt needed; call on arrival)</span><span class="price-tag">Tue–Sat, 12–5 PM</span></li>
-            <li><span><strong>Post-Adoption Vaccines</strong> (by appt)</span><span class="price-tag">Mon–Fri, 9 AM–5 PM</span></li>
-            <li><span><strong>Surrender / Intake</strong> (by appt)</span><span class="price-tag">Mon–Fri, 9 AM–5 PM</span></li>
-          </ul>
-          <p style="font-size:0.88rem;color:var(--muted);margin-top:16px;">
-            Need to rehome or surrender a cat? Review our <a href="resources.html#rehome" style="text-decoration:underline;color:var(--accent-ink);font-weight:700;">Rehoming &amp; Surrender Guide</a> first.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-`;
+const indexBody = homeBody({ CATS, LINKS });
 
 // ============================================================
 // 2. ADOPT PAGE (adopt.html)
@@ -894,7 +562,7 @@ const fosterBody = `
             Simply Cats provides all <strong>food, litter, supplies, toys, medical care, training, and guidance</strong>. You provide a quiet, safe room, patience, and heart.
           </p>
           <p style="color:var(--muted);margin-top:12px;">
-            Fostering is flexible—assignments range from a weekend or a few weeks up to 10–14 weeks until kittens reach 2–3 lbs for spay/neuter and adoption.
+            Fostering is flexible. Assignments range from a weekend or a few weeks up to 10–14 weeks until kittens reach 2–3 lbs for spay/neuter and adoption.
           </p>
           <div style="margin-top:20px;">
             <a class="btn btn--teal" href="${LINKS.fosterForm}" target="_blank" rel="noopener noreferrer">Apply to Foster on Simply Cats &rarr;</a>
@@ -962,6 +630,7 @@ const volunteerBody = `
 
   <section class="section">
     <div class="container">
+      <h2 style="margin-bottom:24px;">Three ways to volunteer</h2>
       <div class="grid-3">
         <article class="card">
           <span class="kicker">Weekly Commitment</span>
@@ -1016,7 +685,7 @@ const volunteerBody = `
               <div class="faq-answer">The Volunteer Coordinator reviews your registration and contacts you via email. Please check your spam or junk folder if you do not see a response.</div>
             </details>
             <details class="faq-item">
-              <summary>I'm younger than 12—how can I help?</summary>
+              <summary>I'm younger than 12. How can I help?</summary>
               <div class="faq-answer">Kids under 12 can make toys or blankets for shelter cats, collect wish list donations, organize a fundraiser, or share adoptable cats on social media.</div>
             </details>
           </div>
@@ -1066,7 +735,7 @@ const donateBody = `
       <div class="grid-2">
         <div class="card">
           <h3>Sponsor a Specific Cat</h3>
-          <p style="color:var(--muted);font-size:0.94rem;margin:8px 0 14px;">Choose a cat to support directly—if they are adopted during your sponsorship, your gift automatically supports another cat in need. Includes a photo and short bio.</p>
+          <p style="color:var(--muted);font-size:0.94rem;margin:8px 0 14px;">Choose a cat to support directly. If they are adopted during your sponsorship, your gift automatically supports another cat in need. Includes a photo and short bio.</p>
           <ul class="clean-list">
             <li><span><strong>Silver Paw</strong> (6-month sponsorship)</span><span class="price-tag">$75</span></li>
             <li><span><strong>Gold Paw</strong> (1-year sponsorship)</span><span class="price-tag">$150</span></li>
@@ -1205,7 +874,7 @@ const resourcesBody = `
             Short-term foster care for owned cats while families navigate a temporary crisis, keeping families together.
           </p>
           <p style="font-size:0.86rem;font-weight:700;color:var(--accent-ink);margin-bottom:14px;">
-            Status: Applications temporarily closed at capacity — check back as space opens.
+            Status: Applications temporarily closed at capacity. Check back as space opens.
           </p>
           <a class="btn btn--outline btn--sm" href="${LINKS.crisisCareOfficial}" target="_blank" rel="noopener noreferrer">Check Crisis Care Status &rarr;</a>
         </div>
@@ -1328,10 +997,10 @@ const notFoundBody = `
 const PAGES = [
   {
     file: "index.html",
-    title: "Simply Cats | Cageless, No-Kill Feline Adoption Center in Boise, Idaho",
+    title: "Simply Cats | Cageless, No-Kill Cat Adoption in Boise",
     description: "Simply Cats Adoption Center is Boise's cageless, no-kill feline adoption center. Meet adoptable cats, learn how to adopt, foster, volunteer, or donate.",
     bodyHtml: indexBody,
-    extraHead: '<link rel="preload" as="image" fetchpriority="high" href="assets/media/hero-poster-mobile.webp" media="(max-width: 767px)" /><link rel="preload" as="image" fetchpriority="high" href="assets/media/hero-poster.webp" media="(min-width: 768px)" />',
+    extraHead: '<link rel="preload" as="image" fetchpriority="high" href="assets/media/door-cat.webp" media="(min-width: 861px)" />\n  <link rel="preload" as="image" fetchpriority="high" href="assets/media/door-cat-mobile.webp" media="(max-width: 860px)" />\n  <link rel="stylesheet" href="css/home.css?v=20270101" />',
   },
   {
     file: "adopt.html",
@@ -1354,12 +1023,12 @@ const PAGES = [
   {
     file: "donate.html",
     title: "Donate, Sponsor & Wish Lists | Simply Cats Boise",
-    description: "Support Simply Cats Adoption Center (EIN 82-0445263) through one-time gifts, monthly Rescue Partner giving, cat sponsorships, or Amazon, Chewy, and Walmart wish lists.",
+    description: "Support Simply Cats Adoption Center (EIN 82-0445263) with a one-time or monthly gift, a cat sponsorship, or a wish list purchase.",
     bodyHtml: donateBody,
   },
   {
     file: "resources.html",
-    title: "Community Cat Resources & Low-Cost Spay/Neuter | Simply Cats Boise",
+    title: "Low-Cost Spay/Neuter & Cat Help | Simply Cats Boise",
     description: "Low-cost spay and neuter vouchers, Trap-Neuter-Return (TNR), rehoming and surrender guidance, Crisis Care status, and lost-and-found cat resources in Boise.",
     bodyHtml: resourcesBody,
   },
@@ -1424,6 +1093,22 @@ function signatureDecorate(html, file) {
   }
   html = html.replace(/(<footer class="site-footer[^"]*">)/, '$1<span class="sg-footer-cat" aria-hidden="true"></span>');
   return html;
+}
+
+// Labels that carry a fact become a plain line under their heading. The rest were decoration and go.
+const KEEP_NOTES = ["Weekly Commitment", "No Minimum Hours", "Remote Support", "In Partnership with Knight Veterinary Clinic", "By Appointment Only", "By Appointment · Tue–Sat, 12–5 PM"];
+function plain(html) {
+  html = html.replace(/\s*<span class="kicker[^"]*"[^>]*>([^<]*)<\/span>(\s*)((?:<div class="sc-card-heading">[\s\S]*?<\/div>)|(?:<h([1-3])[^>]*>[\s\S]*?<\/h\4>))?/g,
+    (m, text, gap, head = "") => gap + head + (KEEP_NOTES.includes(text) ? `<p class="fact">${text.charAt(0) + text.slice(1).toLowerCase().replace("knight veterinary clinic", "Knight Veterinary Clinic").replace("tue–sat", "Tue–Sat").replace("pm", "PM")}</p>` : ""));
+  // Copy rules: no arrows glued to links, no dots joining facts, no long dashes.
+  return html
+    .replace(/ (?:&rarr;|→)/g, "")
+    .replace(/ · /g, ", ")
+    .replace(/(indoor|Human)–/g, "$1-")
+    .replace(/\s*–\s*/g, " to ")
+    .replace(/\s*—\s*/g, ", ")
+    .replace(/font-size:0\.9\d*rem/g, "font-size:1rem")
+    .replace(/font-size:0\.8\d*rem/g, "font-size:0.95rem");
 }
 
 function decorate(html, file) {
@@ -1498,7 +1183,7 @@ function decorate(html, file) {
   html = html.replace('<button type="button" id="donate-modal-close"',
     brandArt("cat", "sc-modal-cat") + '<button type="button" id="donate-modal-close"');
   html = signatureDecorate(html, file);
-  return html;
+  return plain(html);
 }
 
 for (const p of PAGES) {

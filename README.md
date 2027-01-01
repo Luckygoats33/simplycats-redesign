@@ -11,6 +11,7 @@ All text, statistics, adoption fees, hours, contact details, forms, and cat prof
 - Volunteer & BetterImpact Registration Forms (Core, Flex, Virtual)
 - Monetary Donation (DonorPerfect & PayPal), Sponsorships, Wish Lists (Amazon, Chewy, Walmart), Donate Supplies, Legacy Giving
 - Community Resources (Low-Cost Spay/Neuter Vouchers, Rehome/Surrender, TNR, Crisis Care, Lost & Found)
-- Hero background video: real-cat stock footage by Engin Akyurt via Pexels (https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/), Pexels license.
+- Home door video: real-cat stock footage by Engin Akyurt via Pexels (https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/), Pexels license.
+- Pages are generated. Edit `scripts/build.mjs` (inner pages, cats) or `scripts/home.mjs` (home), then run `node scripts/build.mjs`.
 
 Brand colors and fonts are documented in [BRAND.md](BRAND.md).

@@ -1,4 +1,4 @@
-/* Simply Cats Redesign — Interactive Controls, Lazy Hero Video, Hash Jump Correction */
+/* Simply Cats Redesign . Interactive Controls, Lazy Hero Video, Hash Jump Correction */
 (function () {
   "use strict";
 
@@ -88,58 +88,6 @@
     });
   }
 
-  // 3. Adoptable Cats Filter Chips
-  const filterChips = document.querySelectorAll("[data-cat-filter]");
-  const catCards = document.querySelectorAll(".cat-card[data-cat-tags]");
-  const catCountEl = document.getElementById("cat-filter-count");
-  if (filterChips.length && catCards.length) {
-    filterChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const filter = chip.getAttribute("data-cat-filter");
-        filterChips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
-        let shown = 0;
-        catCards.forEach((card) => {
-          const tags = (card.getAttribute("data-cat-tags") || "").split(" ");
-          const match = filter === "all" || tags.includes(filter);
-          card.classList.toggle("is-hidden", !match);
-          if (match) shown++;
-        });
-        if (catCountEl) {
-          catCountEl.textContent = "Showing " + shown + " of " + catCards.length + " featured cats";
-        }
-      });
-    });
-  }
-
-  // 4. Lazy-Load Full-Bleed Hero Video (after first paint/idle so mobile LCP stays fast)
-  const heroVideo = document.getElementById("hero-video");
-  if (heroVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const loadVideo = () => {
-      if (heroVideo.dataset.loaded) return;
-      heroVideo.dataset.loaded = "1";
-      const src = window.innerWidth < 768
-        ? heroVideo.getAttribute("data-src-mobile")
-        : heroVideo.getAttribute("data-src-desktop");
-      if (!src) return;
-      heroVideo.src = src;
-      heroVideo.load();
-      heroVideo.addEventListener("playing", () => {
-        heroVideo.classList.add("is-playing");
-      }, { once: true });
-      const p = heroVideo.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    };
-
-    // Load after brief idle or first scroll/pointer interaction
-    const timer = window.setTimeout(loadVideo, 4000);
-    ["scroll", "pointerdown", "keydown"].forEach((ev) => {
-      window.addEventListener(ev, () => {
-        window.clearTimeout(timer);
-        loadVideo();
-      }, { once: true, passive: true });
-    });
-  }
-
   // 5. Reliable Hash-Jump Positioning Below Sticky Header (with ResizeObserver)
   function scrollToHashTarget(hash, smooth) {
     if (!hash || hash === "#") return;
@@ -189,54 +137,12 @@
     });
   });
 
-  // Signature: hero cat window plays the same footage as the hero once it starts
-  if (heroVideo) {
-    const catVideo = document.querySelector(".sg-hero-cat-video");
-    if (catVideo) {
-      heroVideo.addEventListener("playing", () => {
-        if (!heroVideo.currentSrc) return;
-        catVideo.src = heroVideo.currentSrc;
-        catVideo.muted = true;
-        const q = catVideo.play();
-        if (q && typeof q.catch === "function") q.catch(() => {});
-        catVideo.classList.add("is-playing");
-      }, { once: true });
-    }
-  }
-
-  // Signature: the tail line draws down the page as you scroll (reduced motion: fully drawn)
-  const tailPath = document.querySelector(".sg-tail-flow-path");
-  if (tailPath) {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const wide = window.matchMedia("(min-width: 1320px)");
-    let ticking = false;
-    const draw = () => {
-      ticking = false;
-      if (reduce.matches || !wide.matches) {
-        tailPath.style.strokeDasharray = "";
-        tailPath.style.strokeDashoffset = "";
-        return;
-      }
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const progress = Math.min(1, Math.max(0.08, (window.scrollY / max) * 1.15 + 0.12));
-      tailPath.style.strokeDasharray = "1";
-      tailPath.style.strokeDashoffset = String(1 - progress);
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; window.requestAnimationFrame(draw); } };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    draw();
-  }
 })();
 
 window.addEventListener("hashchange", () => {
-  const hash = window.location.hash;
-  if (!hash || hash.length < 2) return;
-  const target = document.getElementById(hash.slice(1));
+  const target = document.getElementById(window.location.hash.slice(1));
   if (!target) return;
   const header = document.querySelector(".site-header");
   const offset = (header ? header.getBoundingClientRect().height : 74) + 12;
-  const y = target.getBoundingClientRect().top + window.scrollY - offset;
-  window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+  window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset), behavior: "instant" });
 });
