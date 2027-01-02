@@ -16,7 +16,7 @@ All text, statistics, adoption fees, hours, contact details, forms, and adoptabl
 - Donation impact amounts: https://simplycats.org/how-to-help/monetary-donation
 
 ## Media Sources & Licenses
-- **Home Hero Video** (`assets/media/hero-desktop.mp4`, `hero-mobile.mp4`, `hero-poster.webp`, `hero-poster-mobile.webp`): Real-cat stock video by Engin Akyurt via Pexels (https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/), Pexels Free Commercial License.
+- **Home Hero Video** (`assets/media/rooms-hero.mp4`, `rooms-hero.webm`, `rooms-hero-mobile.mp4`, `rooms-hero-mobile.webm`, `rooms-poster.webp`, `rooms-poster-mobile.webp`): Real ginger cat hopping onto a chair in a bright room, by cottonbro studio via Pexels, "A Cat Hopping On A Chair" (https://www.pexels.com/video/a-cat-hopping-on-a-chair-6853902/), Pexels License (free to use, commercial use allowed, no attribution required; credit recorded here and in the site footer). Not AI-generated. Earlier hero files by Engin Akyurt (Pexels 10143517) remain in assets/media but are no longer used on the home page.
 - **Simply Cats Facility & Resident Photos** (`assets/media/banner-shelter.webp`, `banner-match.webp`, and 12 adoptable cat portraits in `assets/cats/*.webp`): Simply Cats Adoption Center (https://simplycats.org/), used for client concept preview.
 - **Catio / Enrichment & Inner-Page Hero Photos** (Pexels Free Commercial License):
   - `assets/media/tour-sunroom.webp` — Pexels Photo 30482641 (Tabby Cat Relaxing in Sunlit Living Room)

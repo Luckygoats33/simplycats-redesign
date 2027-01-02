@@ -11,8 +11,17 @@
     const startVideo = () => {
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
       const src = (isMobile && video.dataset.srcMobile) || video.dataset.src;
+      const webm = (isMobile && video.dataset.webmMobile) || video.dataset.webm;
       if (!src) return;
-      video.src = src;
+      if (webm && video.canPlayType('video/webm; codecs="vp9"')) {
+        const s1 = document.createElement("source");
+        s1.src = webm; s1.type = 'video/webm';
+        const s2 = document.createElement("source");
+        s2.src = src; s2.type = "video/mp4";
+        video.append(s1, s2);
+      } else {
+        video.src = src;
+      }
       video.load();
       const p = video.play();
       if (p && typeof p.catch === "function") p.catch(() => {});
@@ -40,6 +49,21 @@
     } else {
       window.addEventListener("load", () => window.setTimeout(startVideo, 800), { once: true });
     }
+  }
+
+  // 1b. Scroll reveals (skipped for reduced motion)
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const targets = document.querySelectorAll(".rooms-hall-head, .room-doors, .rooms-hall-foot, #cats .section-head-row, #tour .section-head-row, #support .donate-panel, #happy-tails .tails-feature, #help .photo-cards-3, #visit .visit-card");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    targets.forEach((t) => {
+      if (t.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      t.classList.add("reveal");
+      io.observe(t);
+    });
   }
 
   // 2. Adoptable cat filters

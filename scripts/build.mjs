@@ -265,6 +265,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" /></noscript>
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="css/styles.css?v=20270101c" />
+  <link rel="stylesheet" href="css/unique.css?v=u7" />
   ${extraHead}
   <script type="application/ld+json">${JSON.stringify(ORG_LD)}</script>
 </head>
@@ -373,7 +374,7 @@ function layout({ file, title, description, bodyHtml, extraHead = "" }) {
 
       <div class="footer-bottom">
         <span>&copy; 2027 Simply Cats Adoption Center, Boise, Idaho</span>
-        <span>Video: <a href="https://www.pexels.com/video/cat-sitting-while-looking-at-the-camera-10143517/" target="_blank" rel="noopener noreferrer">Engin Akyurt</a>, Pexels. Not a cat in our care.</span>
+        <span>Video: <a href="https://www.pexels.com/video/a-cat-hopping-on-a-chair-6853902/" target="_blank" rel="noopener noreferrer">cottonbro studio</a>, Pexels. Not a cat in our care.</span>
         <span>Concept redesign by Support Wellness Global, not the official site (<a href="${LINKS.official}" target="_blank" rel="noopener noreferrer">visit simplycats.org</a>).</span>
       </div>
     </div>
@@ -1024,7 +1025,7 @@ const PAGES = [
     title: "Simply Cats | Cageless, No-Kill Cat Adoption in Boise",
     description: "Simply Cats Adoption Center is Boise's cageless, no-kill feline adoption center. Meet adoptable cats, learn how to adopt, foster, volunteer, or donate.",
     bodyHtml: indexBody,
-    extraHead: '<link rel="preload" as="image" fetchpriority="high" href="assets/media/hero-poster.webp" media="(min-width: 768px)" />\n  <link rel="preload" as="image" fetchpriority="high" href="assets/media/hero-poster-mobile.webp" media="(max-width: 767px)" />\n  <link rel="stylesheet" href="css/home.css?v=20270101c" />',
+    extraHead: '<link rel="preload" as="image" fetchpriority="high" href="assets/media/rooms-poster.webp" media="(min-width: 768px)" />\n  <link rel="preload" as="image" fetchpriority="high" href="assets/media/rooms-poster-mobile.webp" media="(max-width: 767px)" />\n  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin.woff2" crossorigin />\n  <link rel="stylesheet" href="css/home.css?v=20270101c" />',
   },
   {
     file: "adopt.html",

@@ -41,17 +41,19 @@ function catCard(c) {
 
 export function homeBody({ CATS, LINKS }) {
   return `
-  <!-- 1. FULL-BLEED MUTED HERO VIDEO -->
-  <section class="hero-video-band" aria-label="Simply Cats Adoption Center">
+  <!-- 1. FULL-BLEED MUTED HERO VIDEO: ginger cat hopping onto a chair (cottonbro studio, Pexels) -->
+  <section class="hero-video-band rooms-hero" aria-label="Simply Cats Adoption Center">
     <div class="hero-bg">
       <picture>
-        <source media="(max-width: 767px)" srcset="assets/media/hero-poster-mobile.webp" width="780" height="504" />
-        <img class="hero-poster-img" src="assets/media/hero-poster.webp" alt="Bright-eyed tabby cat looking calmly toward the camera" width="1600" height="900" fetchpriority="high" decoding="async" />
+        <source media="(max-width: 767px)" srcset="assets/media/rooms-poster-mobile.webp" width="720" height="1280" />
+        <img class="hero-poster-img" src="assets/media/rooms-poster.webp" alt="Ginger cat sitting on a chair in a bright room beside a tall houseplant" width="1600" height="843" fetchpriority="high" decoding="async" />
       </picture>
       <video
         class="hero-loop"
-        data-src="assets/media/hero-desktop.mp4"
-        data-src-mobile="assets/media/hero-mobile.mp4"
+        data-src="assets/media/rooms-hero.mp4"
+        data-webm="assets/media/rooms-hero.webm"
+        data-src-mobile="assets/media/rooms-hero-mobile.mp4"
+        data-webm-mobile="assets/media/rooms-hero-mobile.webm"
         muted
         loop
         playsinline
@@ -67,10 +69,14 @@ export function homeBody({ CATS, LINKS }) {
 
     <div class="container hero-content">
       <div class="hero-copy">
-        <p class="hero-eyebrow">Boise, Idaho &middot; Cageless &amp; No-Kill Shelter</p>
-        <h1>Thirteen rooms.<br />No cages.</h1>
+        <p class="hero-eyebrow"><span class="hero-eyebrow-no">Boise, Idaho</span> Cageless &amp; No-Kill Shelter</p>
+        <h1 class="rooms-title">
+          <span class="rooms-line"><span>Thirteen</span></span>
+          <span class="rooms-line"><span>rooms.</span></span>
+          <span class="rooms-line rooms-line--em"><span>No cages.</span></span>
+        </h1>
         <p class="hero-lead">
-          Boise’s cageless, no-kill adoption center houses more than 100 cats and kittens at a time.
+          Boise&rsquo;s cageless, no-kill adoption center houses more than 100 cats and kittens at a time.
         </p>
 
         <div class="hero-cta-row">
@@ -84,18 +90,105 @@ export function homeBody({ CATS, LINKS }) {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             (208) 343-7177
           </a>
-                    <span>2833 S. Victory View Way, Boise</span>
-                    <span>Tue&ndash;Sat, 12&ndash;5 PM (by appointment)</span>
+          <span>2833 S. Victory View Way, Boise</span>
+          <span>Tue&ndash;Sat, 12&ndash;5 PM (by appointment)</span>
         </div>
       </div>
     </div>
 
-    <div class="hero-trust-strip" role="region" aria-label="Simply Cats at a glance">
-      <div class="container hero-trust-grid">
-        <div class="trust-stat"><strong>917</strong><span>2026 Adoptions</span></div>
-        <div class="trust-stat"><strong>923</strong><span>2025 Adoptions</span></div>
-        <div class="trust-stat"><strong>937</strong><span>2025 Total Cats Taken In</span></div>
-        <div class="trust-stat"><strong>13</strong><span>Cageless Rooms &amp; Catios</span></div>
+    <div class="hero-trust-strip rooms-index" role="region" aria-label="Simply Cats at a glance">
+      <div class="container rooms-index-inner">
+        <ol class="room-plates" aria-hidden="true">
+          <li style="--i:1">01</li>
+          <li style="--i:2">02</li>
+          <li style="--i:3">03</li>
+          <li style="--i:4">04</li>
+          <li style="--i:5">05</li>
+          <li style="--i:6">06</li>
+          <li style="--i:7">07</li>
+          <li style="--i:8">08</li>
+          <li style="--i:9">09</li>
+          <li style="--i:10">10</li>
+          <li style="--i:11">11</li>
+          <li style="--i:12">12</li>
+          <li style="--i:13">13</li>
+        </ol>
+        <div class="hero-trust-grid">
+          <div class="trust-stat"><strong>917</strong><span>2026 Adoptions</span></div>
+          <div class="trust-stat"><strong>923</strong><span>2025 Adoptions</span></div>
+          <div class="trust-stat"><strong>937</strong><span>2025 Total Cats Taken In</span></div>
+          <div class="trust-stat"><strong>13</strong><span>Cageless Rooms &amp; Catios</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SIGNATURE: THE THIRTEEN ROOMS (real Boise hallway photo + 13 room plates) -->
+  <section id="tour" class="section section--navy rooms-tour">
+    <div class="container">
+      <div class="rooms-tour-head">
+        <p class="rooms-kicker" aria-hidden="true"><span>01</span>&ndash;<span>13</span></p>
+        <h2>Walk down the hall.<br /><em>Every door is open.</em></h2>
+        <div class="rooms-tour-intro">
+          <p>Our facility houses more than 100 cats and kittens at a time in 13 cageless adoption rooms with indoor-outdoor catio (contained) access, with hundreds more in foster care.</p>
+          <a class="btn btn--outline-light" href="about.html">About Simply Cats</a>
+        </div>
+      </div>
+
+      <figure class="rooms-tour-hero">
+        <img src="assets/media/banner-shelter.webp" alt="Simply Cats Boise adoption hallway showing glass-fronted cageless rooms 5 through 8 with climbing towers" width="960" height="440" loading="lazy" decoding="async" />
+        <figcaption><span class="rooms-tour-tag">Boise Shelter Photo</span> Glass-fronted rooms instead of cages, with climbing towers inside.</figcaption>
+      </figure>
+
+      <ol class="rooms-tour-plates" aria-label="Thirteen cageless adoption rooms">
+          <li style="--i:1"><span>01</span></li>
+          <li style="--i:2"><span>02</span></li>
+          <li style="--i:3"><span>03</span></li>
+          <li style="--i:4"><span>04</span></li>
+          <li style="--i:5"><span>05</span></li>
+          <li style="--i:6"><span>06</span></li>
+          <li style="--i:7"><span>07</span></li>
+          <li style="--i:8"><span>08</span></li>
+          <li style="--i:9"><span>09</span></li>
+          <li style="--i:10"><span>10</span></li>
+          <li style="--i:11"><span>11</span></li>
+          <li style="--i:12"><span>12</span></li>
+          <li style="--i:13"><span>13</span></li>
+      </ol>
+
+      <div class="rooms-tour-cards">
+        <figure class="rooms-tour-card">
+          <img src="assets/media/tour-sunroom.webp" alt="Tabby cat resting peacefully in a warm indoor sunbeam" width="1200" height="750" loading="lazy" decoding="async" />
+          <figcaption>
+            <span class="rooms-tour-tag">Illustrative Photo</span>
+            <h3>Enclosed Catio Access</h3>
+            <p>Simply Cats&rsquo; cageless adoption rooms have contained indoor-outdoor catio access.</p>
+          </figcaption>
+        </figure>
+        <figure class="rooms-tour-card">
+          <img src="assets/media/tour-tree.webp" alt="Two cats relaxing on a multi-level cat tree by a window" width="900" height="900" loading="lazy" decoding="async" />
+          <figcaption>
+            <span class="rooms-tour-tag">Illustrative Photo</span>
+            <h3>Vertical Space &amp; Cozy Hideaways</h3>
+            <p>Medical, enrichment, and behavior teams work together to help cats move from uncertainty to safety and into loving homes.</p>
+          </figcaption>
+        </figure>
+        <figure class="rooms-tour-card">
+          <img src="assets/media/banner-match.webp" alt="Simply Cats resident tabby yawning comfortably on a soft cat mat" width="960" height="768" loading="lazy" decoding="async" />
+          <figcaption>
+            <span class="rooms-tour-tag rooms-tour-tag--real">Simply Cats Resident</span>
+            <h3>Meet Your Match&trade;</h3>
+            <p>Meet Your Match&trade; is a research-based program developed by the ASPCA. Take the survey to help identify suitable cat personalities.</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="tour-cta-bar rooms-tour-cta">
+        <p><strong>Adoptions are by appointment</strong> Tuesday through Saturday, 12:00 PM to 5:00 PM.</p>
+        <div class="cta-pair">
+          <a class="btn btn--primary" href="adopt.html">See How Adoption Works</a>
+          <a class="btn btn--outline-light" href="tel:12083437177">Call (208) 343-7177</a>
+        </div>
       </div>
     </div>
   </section>
@@ -130,76 +223,6 @@ export function homeBody({ CATS, LINKS }) {
         <div class="cta-pair">
           <a class="btn btn--primary" href="${LINKS.catabase}" target="_blank" rel="noopener noreferrer">Browse All Adoptable Cats</a>
           <a class="btn btn--outline" href="${LINKS.mymSurvey}" target="_blank" rel="noopener noreferrer">Take Meet Your Match&trade; Survey</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. CAGELESS ROOMS & CATIOS TOUR -->
-  <section id="tour" class="section section--navy">
-    <div class="container">
-      <div class="section-head-row section-head-row--dark">
-        <div>
-          <p class="eyebrow eyebrow--lime">Inside the Boise Adoption Center</p>
-          <h2>13 cageless rooms &amp; enclosed catios</h2>
-          <p class="section-sub section-sub--dark">
-            Our facility houses more than 100 cats and kittens at a time in 13 cageless adoption rooms with indoor–outdoor catio (contained) access, with hundreds more in foster care.
-          </p>
-        </div>
-        <a class="btn btn--outline-light" href="about.html">About Simply Cats</a>
-      </div>
-
-      <div class="tour-grid">
-        <figure class="tour-card tour-card--wide">
-          <div class="tour-media">
-            <img src="assets/media/banner-shelter.webp" alt="Simply Cats Boise adoption hallway showing glass-fronted cageless rooms 5 through 8 with climbing towers" width="960" height="440" loading="lazy" decoding="async" />
-            <span class="tour-tag tour-tag--real">Boise Shelter Photo</span>
-          </div>
-          <figcaption class="tour-caption">
-            <h3>13 Glass-Fronted Adoption Rooms</h3>
-            <p>Simply Cats provides personalized care and thoughtful matchmaking so each cat can find the home that fits them best.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="tour-card">
-          <div class="tour-media">
-            <img src="assets/media/tour-sunroom.webp" alt="Tabby cat resting peacefully in a warm indoor sunbeam" width="1200" height="750" loading="lazy" decoding="async" />
-            <span class="tour-tag">Illustrative Photo</span>
-          </div>
-          <figcaption class="tour-caption">
-            <h3>Enclosed Catio Access</h3>
-            <p>Simply Cats’ cageless adoption rooms have contained indoor–outdoor catio access.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="tour-card">
-          <div class="tour-media">
-            <img src="assets/media/tour-tree.webp" alt="Two cats relaxing on a multi-level cat tree by a window" width="900" height="900" loading="lazy" decoding="async" />
-            <span class="tour-tag">Illustrative Photo</span>
-          </div>
-          <figcaption class="tour-caption">
-            <h3>Vertical Space &amp; Cozy Hideaways</h3>
-            <p>Medical, enrichment, and behavior teams work together to help cats move from uncertainty to safety and into loving homes.</p>
-          </figcaption>
-        </figure>
-
-        <figure class="tour-card tour-card--wide">
-          <div class="tour-media">
-            <img src="assets/media/banner-match.webp" alt="Simply Cats resident tabby yawning comfortably on a soft cat mat" width="960" height="768" loading="lazy" decoding="async" />
-            <span class="tour-tag tour-tag--real">Simply Cats Resident</span>
-          </div>
-          <figcaption class="tour-caption">
-            <h3>Meet Your Match&trade;</h3>
-            <p>Meet Your Match&trade; is a research-based program developed by the ASPCA. Take the survey to help identify suitable cat personalities.</p>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="tour-cta-bar">
-        <p><strong>Adoptions are by appointment</strong> Tuesday through Saturday, 12:00 PM to 5:00 PM.</p>
-        <div class="cta-pair">
-          <a class="btn btn--primary" href="adopt.html">See How Adoption Works</a>
-          <a class="btn btn--outline-light" href="tel:12083437177">Call (208) 343-7177</a>
         </div>
       </div>
     </div>
